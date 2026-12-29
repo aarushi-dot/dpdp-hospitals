@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Patient File: DPDP for Indian Hospitals | Appiness Interactive</title>
+<meta name="description" content="Follow one patient file through your hospital and see what India's DPDP Act asks of you. The main duties apply from 13 May 2027. Book a free demo with Appiness.">
+<meta name="theme-color" content="#200a34">
+<meta property="og:title" content="Every patient file is a promise">
+<meta property="og:description" content="Follow one patient file and see what DPDP asks of your hospital. Penalties go up to ₹250 crore.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 11Q16 29 28 11' fill='none' stroke='%23a855f7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --ink:#200a34; --deep:#2b0f44; --teal:#783dad; --teal-d:#51207c; --pale:#eae3f1; --paper:#faf8fb;
+  --lamp:#ffd29a; --muted:#5c476e; --alarm:#c5402f; --good:#1c7a5c;
+  --serif:"Sora",system-ui,sans-serif; --sans:"Manrope",system-ui,sans-serif; --hand:Caveat,"Segoe Print",cursive;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+a{color:inherit}button,input{font:inherit;color:inherit}img{display:block}
+:focus-visible{outline:3px solid #b87dec;outline-offset:3px;border-radius:4px}
+::selection{background:var(--teal);color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(36px,4.7vw,68px);line-height:1.04}
+.track{font:700 12px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase}
+
+/* buttons: square-cornered, like a stamped label */
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 28px;border:0;border-radius:3px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s}
+.go:hover{background:var(--lamp)}.go:active{transform:translateY(1px)}
+.go svg{width:18px;height:18px;transition:transform .25s}.go:hover svg{transform:translateX(4px)}
+.go.dark{background:var(--ink);color:#fff}.go.dark:hover{background:var(--teal-d)}
+
+/* header: logo blends into whatever is behind it */
+.logo{position:fixed;z-index:50;top:18px;left:max(24px,calc(50vw - 640px));transition:filter .2s}
+.logo img{width:124px;height:auto;display:block}
+.bar{position:fixed;z-index:51;top:18px;right:max(24px,calc(50vw - 640px));display:flex;gap:10px;color:#fff}
+.bar a,.bar button{height:46px;display:grid;place-items:center;border:1px solid #ffffff59;border-radius:3px;background:#200a3438;text-decoration:none;font-weight:700;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.bar a{padding:0 18px}.bar button{width:46px;padding:0}
+.bar button i{width:18px;height:12px;border-block:2px solid}
+.bar a:hover,.bar button:hover{background:#fff;color:var(--ink)}
+.light .logo{filter:brightness(.32) saturate(1.6)}
+.light .bar{color:var(--ink)}.light .bar a,.light .bar button{border-color:#200a3440;background:#ffffff80}
+.light .bar a:hover,.light .bar button:hover{background:var(--ink);color:#fff}
+.drawer{width:min(400px,100%);height:100dvh;max-height:none;max-width:none;margin:0 0 0 auto;border:0;padding:24px 32px 40px;background:#fff;color:var(--ink)}
+.drawer::backdrop{background:#200a34b3}
+.drawer .x{position:absolute;top:20px;right:20px;width:46px;height:46px;border:0;background:none;font-size:32px;line-height:1;cursor:pointer}
+.drawer nav{margin:36px 0 28px}.drawer nav a{display:block;padding:9px 0;text-decoration:none;font-weight:600}.drawer nav a:hover{color:var(--teal-d)}
+.drawer nav ul+ul{border-top:1px solid #ded5e6;margin-top:10px;padding-top:10px}
+.drawer .solid{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:3px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}
+
+h2{font-size:clamp(30px,min(3.9vw,7vh),60px)}
+.hero h1{font-weight:600}
+.track{color:inherit}
+/* a clean panel behind every caption, so words never sit on the picture */
+.shade{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;background:linear-gradient(90deg,#1c0f33 0,#1c0f33 var(--edge,40%),#1c0f3300 calc(var(--edge,40%) + 7%))}
+.hdr{position:fixed;z-index:49;inset:0 0 auto;height:76px;background:var(--hdr,#1c0f33);translate:0 -100%;transition:translate .25s,background .25s}
+.solid .hdr{translate:0 0}
+
+/* ---------- The film ---------- */
+.film{position:relative}
+.film>.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;overflow:clip}
+#story>.pin{background:#270d3e;color:#fff}
+#sky,.desk,.scrim,.wash{position:absolute;inset:0;width:100%;height:100%}
+.scrim{background:linear-gradient(0deg,#1a062cd9,#1a062c00 55%);opacity:0;pointer-events:none}
+.film .noise{position:absolute;inset:0;background:var(--grain);opacity:.13;mix-blend-mode:overlay;pointer-events:none;z-index:8}
+.desk{background:radial-gradient(90% 90% at 62% 38%,#512a73,#33134f 52%,#200934)}
+.slats{position:absolute;inset:-40%;pointer-events:none;mix-blend-mode:soft-light;filter:blur(7px);
+  background:repeating-linear-gradient(0deg,#ffe0b0 0 46px,#ffe0b000 58px 92px);
+  -webkit-mask:radial-gradient(46% 40% at 55% 46%,#000 30%,#0000 100%);mask:radial-gradient(46% 40% at 55% 46%,#000 30%,#0000 100%)}
+.dim{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,#1a0d0c8c,#0b080ef2);opacity:0}
+.world{position:absolute;left:0;top:0;width:0;height:0;perspective:2200px;perspective-origin:0 0}
+.world>*{position:absolute}
+.o{position:absolute;transform-origin:50% 50%}
+
+.hero{position:absolute;inset:0 24px auto;top:clamp(76px,10.5svh,112px);display:grid;justify-items:center;text-align:center;gap:18px;z-index:5}
+.hero h1{font-size:clamp(34px,min(4.6vw,7.6vh),68px);line-height:1.1;max-width:18em}.hero h1 b{color:var(--lamp);white-space:nowrap}
+.hero p:not(.track){max-width:33em;color:#ece4f3;font-size:clamp(16px,1.25vw,19px);line-height:1.5;text-wrap:balance}
+.hero .go{margin-top:4px}
+
+.cue{position:absolute;z-index:5;left:50%;bottom:16px;translate:-50%;font-size:13px;font-weight:600;color:#fff;white-space:nowrap;text-shadow:0 1px 8px #1a062c}
+.cue:after{content:"";display:inline-block;width:8px;height:8px;margin:0 0 3px 10px;border:solid;border-width:0 2px 2px 0;rotate:45deg;animation:cue 1.8s infinite}
+@keyframes cue{0%{translate:0 -4px;opacity:0}40%{opacity:1}100%{translate:0 4px;opacity:0}}
+
+.say{position:absolute;z-index:6;left:max(24px,calc(50vw - 600px));width:min(33vw,440px);top:50%;opacity:0;pointer-events:none}
+.say h2{font-size:clamp(33px,3.9vw,58px);margin:14px 0 18px}
+.say p:not(.track){font-size:18px;line-height:1.6;max-width:26em}
+#story .say p:not(.track){color:#e5dbed}
+.say .track{color:var(--lamp)}
+.say.mid{left:24px;right:24px;width:auto;text-align:center}.say.mid p{margin-inline:auto}
+.say.low{top:auto;bottom:11svh;width:min(620px,100% - 48px)}
+.say h2.crore{display:block;font-family:var(--serif);font-size:clamp(64px,min(11vw,22vh),180px);line-height:1;letter-spacing:-.03em;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+.say .crore small{display:block;font-size:.36em;line-height:1.2}
+
+/* ---------- Things on the desk ---------- */
+.sheet{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 #fff inset,0 2px 3px #11031d40,0 18px 34px #11031d59}
+.file{width:460px;height:610px;margin:-305px 0 0 -230px;transform-style:preserve-3d}
+.file>*{position:absolute;inset:0}
+.file .back{background:#5b2988;border-radius:6px 6px 10px 10px;inset:-12px -14px -14px;box-shadow:0 4px 6px #11031d66,0 34px 60px #11031d99}
+.file .form1{padding:30px 34px}
+.file .cover{transform-origin:50% 0;transform-style:preserve-3d}
+.cover>*{position:absolute;inset:-12px -14px -14px;border-radius:6px 6px 10px 10px;backface-visibility:hidden}
+.cover .front{background:linear-gradient(105deg,#ffffff2b,#fff0 45%,#19032c40),#783dad;box-shadow:0 1px 0 #cca6ed inset;overflow:hidden}
+.cover .front:before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.35;mix-blend-mode:overlay}
+.cover .front:after{content:"";position:absolute;inset:0 0 auto;height:46px;background:#4a1d72;box-shadow:0 2px 3px #0003}
+.cover .in{background:#5b2988;transform:rotateX(180deg)}
+.front b{position:absolute;left:0;right:0;top:148px;text-align:center;font:600 52px/1 var(--serif);color:#250a3d}
+.front .lab{position:absolute;left:86px;right:86px;top:300px;height:148px;background:#f6f4f8;border:2px solid #250a3d;outline:1px solid #250a3d;outline-offset:-9px;padding:26px 28px;font-size:13px;color:#5c476e;box-shadow:0 2px 4px #0003}
+.front .lab span{display:block;font:600 38px/1.05 var(--hand);color:#4e1580;border-bottom:1px solid #c6b9d1;margin-bottom:8px}
+.front svg{position:absolute;left:50%;top:74px;width:52px;height:52px;margin-left:-26px;color:#250a3d}
+.doc h4{font:600 30px/1.1 var(--serif);margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline}
+.doc h4 small{font:600 13px var(--sans);color:var(--muted)}
+.doc .ln{border-top:2px solid var(--ink);margin:12px 0 0}
+.fl{display:block;border-bottom:1px solid #b8a8c7;padding:12px 0 1px;font-size:14px;font-weight:600;color:var(--muted);height:69px}
+.fl i{display:block;font:600 33px/1.05 var(--hand);color:#4e1580;white-space:nowrap}
+.agree{display:flex;gap:12px;margin-top:20px;font-size:15px;line-height:1.4;align-items:flex-start}
+.agree u{flex:none;width:22px;height:22px;border:2px solid var(--ink);position:relative;text-decoration:none}
+.agree u svg{position:absolute;left:1px;top:-9px;width:28px;height:28px;color:#4e1580}
+
+.copy{width:200px;height:240px;margin:-120px 0 0 -100px}
+.copy .sheet,.copy .dev{position:absolute;inset:0;padding:20px;overflow:hidden}
+.copy .sheet>b{font:400 23px/1.1 var(--serif);display:block;margin-bottom:12px}
+.rows i{display:block;height:7px;border-radius:2px;background:#cbbfd6;margin:0 0 11px}.rows i:nth-child(3n){width:62%}.rows i:nth-child(3n+2){width:86%}
+.tagl{position:absolute;top:calc(100% + 12px);left:50%;translate:-50%;font-size:27px;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 2px 6px #11031d}
+.rx b{font-size:62px!important;line-height:.9!important}.rx em{font:600 25px/1.15 var(--hand);color:#4e1580;display:block}
+.claim table{width:100%;border-collapse:collapse}.claim td{border:1px solid #b8a8c7;height:23px}.claim s{position:absolute;right:16px;bottom:18px;padding:3px 10px;border:3px solid var(--teal-d);color:var(--teal-d);font-weight:800;font-size:18px;text-decoration:none;rotate:-9deg}
+.dev{border-radius:20px;background:#190927;box-shadow:0 0 0 2px #503a64 inset,0 18px 34px #11031d80}
+.chat{background:#e4dfe9!important;border:7px solid #190927;border-radius:24px;padding:16px 10px!important}
+.chat p{background:#fff;border-radius:4px 12px 12px;padding:9px 10px;font-size:16px;line-height:1.3;margin-bottom:8px;box-shadow:0 1px 1px #0003;color:var(--ink)}
+.chat p+p{background:#cdeed6;border-radius:12px 4px 12px 12px;margin-left:34px}
+.disk{background:linear-gradient(145deg,#68507e,#321a48 55%)!important;border-radius:16px!important}
+.disk b{position:absolute;left:20px;bottom:18px;color:#ece4f3;font-size:19px;line-height:1.25;font-weight:700}
+.disk i{position:absolute;right:20px;top:22px;width:11px;height:11px;border-radius:50%;background:#9dffce;box-shadow:0 0 14px #9dffce}
+.disk u{position:absolute;left:20px;right:60px;top:26px;height:3px;background:#200934;box-shadow:0 10px #200934,0 20px #200934}
+
+.report{width:460px;height:610px;margin:-305px 0 0 -230px;padding:34px 36px}
+.report .r{display:grid;grid-template-columns:128px 1fr;align-items:center;height:45px;border-bottom:1px solid #d9d1e1;font-size:17px}
+.report .r>span{color:var(--muted)}
+.report .t{grid-template-columns:1fr 82px 70px;height:52px}.report .t b:last-child{color:var(--alarm)}
+.report .hd{font-size:14px;font-weight:700;height:36px;border-bottom:2px solid var(--ink);margin-top:20px}
+.report .hd>span{color:var(--ink)}
+.bar1{position:relative;justify-self:start;white-space:nowrap;font-weight:700}
+.bar1:after{content:"";position:absolute;inset:-3px -8px;background:#180a25;transform:scaleX(var(--b,1));transform-origin:var(--from,100%) 50%}
+.report .sg{margin-top:24px;font-size:14px;color:var(--muted);line-height:1.45}
+.pen{width:26px;height:430px;border-radius:13px 13px 8px 8px;background:linear-gradient(90deg,#1b0a2a,#6a537f 38%,#1b0a2a 78%);box-shadow:16px 20px 18px #11031d73}
+.pen:before{content:"";position:absolute;left:4px;right:4px;top:100%;height:42px;background:linear-gradient(90deg,#9f8eae,#fff 40%,#8c7a9c);clip-path:polygon(0 0,100% 0,58% 100%,42% 100%)}
+.pen:after{content:"";position:absolute;left:19px;top:20px;width:6px;height:130px;border-radius:3px;background:linear-gradient(90deg,#eee7f4,#9f8eae)}
+.pills{width:170px;height:330px;border-radius:14px;background:linear-gradient(120deg,#e5dfeb,#b7a8c4 45%,#f2eef5 60%,#ae9ebd);box-shadow:0 16px 24px #11031d80;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:22px 20px}
+.pills i{border-radius:26px;background:radial-gradient(circle at 35% 28%,#fff,#ffb98e 26%,#dd6d4b 75%);box-shadow:0 0 0 4px #ffffff59,0 5px 7px #200a3459}
+.pills i.gone{background:radial-gradient(circle at 50% 40%,#6e5c7e,#a392b2);box-shadow:0 0 0 4px #ffffff40}
+.idc{width:330px;height:206px;border-radius:14px;padding:22px;background:linear-gradient(120deg,#fff,#e5d8f0);color:var(--ink);box-shadow:0 14px 24px #11031d80;font-size:17px;line-height:1.4}
+.idc b{display:block;font:400 24px var(--serif);margin-bottom:12px}.idc i{float:left;width:78px;height:94px;margin-right:18px;background:linear-gradient(#c8b2db,#ac8ec6);display:grid;place-items:end center;overflow:hidden}
+.idc i svg{width:74px;height:80px;color:#642d94}
+
+/* ---------- Clipboard ---------- */
+#board>.pin{background:radial-gradient(80% 90% at 64% 40%,#fff,#ede6f3 55%,#d6c6e4);color:var(--ink)}
+#board .slats{mix-blend-mode:multiply;opacity:.24;filter:blur(12px);background:repeating-linear-gradient(0deg,#a27ec2 0 46px,#a27ec200 58px 104px)}
+.clip{width:460px;height:610px;margin:-305px 0 0 -230px;transform-style:preserve-3d}
+.clip>*{position:absolute;inset:0}
+.clip .wood{inset:-40px -26px -26px;border-radius:18px;background:linear-gradient(110deg,#844bb7,#5a2886);box-shadow:0 2px 0 #c29de2 inset,0 4px 6px #200a3440,0 40px 70px #200a3466}
+.page{transform-origin:50% 0;backface-visibility:hidden;padding:52px 32px 26px;box-shadow:0 1px 3px #200a3440}
+.page h4{font:400 32px/1.1 var(--serif);margin:0 0 3px}
+.page .ex{font-size:15px;color:var(--muted);margin-bottom:14px}
+.metal{inset:-62px 110px auto!important;height:78px;border-radius:14px 14px 6px 6px;background:linear-gradient(#f7f4f9,#ae9ebd 40%,#e5dfeb 55%,#8e7c9e);box-shadow:0 8px 12px #200a3459;transform:translateZ(2px)}
+.metal:after{content:"";position:absolute;left:50%;top:12px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#5a2886;box-shadow:0 2px 3px #0006 inset}
+.it{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;border-top:1px solid #d6cdde;font-size:20px;font-weight:600;line-height:1.25}
+.it small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
+.it em{flex:none;font-style:normal;font-size:16px;font-weight:700;color:var(--teal-d)}.it em.b{color:var(--alarm)}.it em.g{color:var(--good)}.it em.m{color:#8a5a00}
+.gantt{position:relative;margin-top:22px;padding-top:34px;height:400px;border-top:2px solid var(--ink);background:repeating-linear-gradient(90deg,#d6cdde 0 1px,#0000 1px 25%)}
+.gantt p{position:relative;font-size:18px;font-weight:600;margin-bottom:22px}
+.gantt p i{display:block;height:20px;margin:5px 0 0 var(--x);width:var(--w);background:var(--c);border-radius:2px;transform-origin:0 50%}
+.gantt u{position:absolute;left:75%;top:0;bottom:0;border-left:3px solid var(--alarm);text-decoration:none}
+.gantt u span{position:absolute;left:8px;top:4px;font-size:15px;font-weight:700;color:var(--alarm);white-space:nowrap}
+.sw{flex:none;position:relative;width:64px;height:38px;border:0;border-radius:20px;background:#9d8aad;cursor:pointer;transition:background .2s}
+.sw:after{content:"";position:absolute;left:4px;top:4px;width:30px;height:30px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:var(--good)}.sw[aria-checked=true]:after{transform:translateX(26px)}
+.log{margin-top:18px;padding:14px 16px;background:var(--pale);font-size:16px;line-height:1.45}
+#board .say p.track{color:var(--teal-d)}#board .say p:not(.track){color:#412b54}
+.dock{position:absolute;z-index:7;left:50%;bottom:26px;translate:-50%;display:flex;width:min(640px,100% - 32px);background:var(--ink);border-radius:6px;padding:0 8px;box-shadow:0 18px 34px #200a3459}
+.dock button{position:relative;flex:1;min-height:58px;border:0;background:none;color:#bba7cc;font-weight:600;font-size:14px;cursor:pointer;padding:0}
+.dock button:hover,.dock [aria-current]{color:#fff}
+.dock button:after{content:"";position:absolute;left:12%;right:12%;bottom:10px;height:2px;background:var(--lamp);transform:scaleX(var(--f,0));transform-origin:0 50%}
+
+/* ---------- After the film ---------- */
+.trust{background:#d6c6e4;padding:clamp(80px,11vw,150px) 0}
+.trust .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+.eight{font:400 clamp(170px,27vw,370px)/1 var(--serif);height:1em;margin:-.1em 0;overflow:hidden;letter-spacing:-.04em}
+.eight span{display:block;height:1em}
+.eight>div{transform:translateY(calc(var(--n,7)*-1em));transition:transform .3s cubic-bezier(.3,0,.1,1)}
+.trust h2{max-width:13em;font-size:clamp(32px,4vw,58px)}
+.wards{display:flex;gap:clamp(5px,1vw,14px);margin-top:36px;max-width:560px}
+.wards li{flex:1;min-width:0}.wards svg{display:block;width:100%;height:auto;color:#b49ec7}.wards path{fill:#d6c6e4}
+.wards svg,.wards path{transition:color .4s,fill .4s}.wards .on svg{color:var(--ink)}.wards .on path{fill:var(--lamp)}
+
+.demo{background:var(--teal-d);color:#fff;padding:clamp(76px,9vw,130px) 0}
+.demo .wrap{display:grid;grid-template-columns:1.1fr minmax(380px,.9fr);gap:clamp(40px,7vw,100px);align-items:center}
+.demo h2{font-size:clamp(34px,4vw,58px)}
+.demo .lead{margin:22px 0 8px;font-size:18px}
+.finds li{padding:15px 0;border-bottom:1px solid #ffffff3d}
+.finds b{display:block;font-size:18px}.finds span{color:#e6dcef}
+.trustline{margin-top:26px;font:400 24px/1.3 var(--serif)}
+.form{background:#fff;color:var(--ink);padding:clamp(26px,3vw,42px);border-radius:4px;box-shadow:0 30px 60px #200a344d}
+.form h3{font-size:34px;line-height:1.1;margin-bottom:20px}
+.field{margin-bottom:16px}.field label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field input{width:100%;height:54px;border:1px solid #907ca2;border-radius:3px;padding:0 16px;background:#fff;font-size:17px}
+.field input::placeholder{color:#6e5c7e}
+.field input:focus{outline:3px solid #783dad66;border-color:var(--teal-d)}.field input[aria-invalid=true]{border-color:var(--alarm)}
+.tel{display:flex}.tel span{display:grid;place-items:center;padding:0 14px;border:1px solid #907ca2;border-right:0;border-radius:3px 0 0 3px;background:var(--pale);font-weight:600}.tel input{border-radius:0 3px 3px 0}
+.err{color:#ab2f20;font-size:14px;margin-top:5px}.form .btn{width:100%;margin-top:6px}
+.status{margin-top:14px;padding:12px 14px;background:var(--pale);font-size:15px}.privacy{margin-top:16px;font-size:14px;color:var(--muted)}
+.done svg{width:90px;height:30px;color:var(--teal);margin-bottom:16px}
+
+.faq{background:#fff;padding:clamp(76px,9vw,130px) 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.faq details{border-top:1px solid #c6b9d1}.faq details:last-child{border-bottom:1px solid #c6b9d1}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:20px;font-weight:600;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";flex:none;width:18px;height:18px;margin-top:5px;background:linear-gradient(currentColor 0 0) 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 100% no-repeat;transition:rotate .25s}
+.faq [open] summary:after{rotate:45deg}.faq details p{padding:0 40px 26px 0;max-width:62ch;color:#412b54}
+
+.dawn{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#b28bd5;color:var(--ink)}
+.dawn canvas{position:absolute;inset:0;width:100%;height:100%}
+.dawn div{position:absolute;inset:clamp(84px,13svh,130px) 24px auto;text-align:center;display:grid;justify-items:center;gap:20px}
+.dawn h2{font-size:clamp(42px,5.7vw,84px);line-height:1;max-width:11em}.dawn p{max-width:32em;font-size:18px;line-height:1.5;text-wrap:balance}
+footer{background:var(--ink);color:#dbcfe5;padding:56px 0 40px;font-size:15px}
+footer a{text-underline-offset:3px}footer .contact{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;line-height:1.9}
+footer .social{display:flex;gap:14px}footer nav{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:30px;padding-top:24px;border-top:1px solid #ffffff2b}
+footer nav a{text-decoration:none;padding:5px 0}footer nav a:hover{text-decoration:underline}footer .note{margin-top:24px;font-size:14px;max-width:75ch}
+
+/* after the story, each section fills one screen */
+main>section:not(.film){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+main>section.dawn{display:block}
+main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px,5vh,70px)}
+@media (max-width:899px){
+  .logo{top:14px;left:18px}.logo img{width:96px}.bar{top:14px;right:18px;gap:8px}.bar a{padding:0 14px}
+  .hero{top:86px;gap:14px;inset-inline:20px}.track{font-size:11px;letter-spacing:.2em}
+  .say{left:24px;right:24px;width:auto;top:auto;bottom:18px}
+  #board .say{bottom:86px}
+  .say h2{font-size:clamp(29px,8.3vw,44px);margin:8px 0 10px}.say p:not(.track){font-size:16px;line-height:1.5;max-width:36em}
+  .say h2.crore{font-size:min(21vw,12vh);margin:6px 0 8px}.say.low{bottom:9svh}
+  .dock{bottom:14px;padding:0 4px}.dock button{font-size:clamp(11px,3.1vw,14px);min-height:52px}
+  .trust .wrap{grid-template-columns:1fr}
+  .demo .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .demo .wrap{gap:0}.demo .wrap>div:first-child{display:contents}.demo .lead{order:2;margin-top:40px}.demo .finds{order:3}.demo .trustline{order:4}.demo .form{order:1;margin-top:28px}
+  .desk{background:radial-gradient(110% 60% at 50% 34%,#512a73,#33134f 55%,#200934)}
+}
+@media (max-width:899px) and (max-height:700px){.hero h1{font-size:36px}.hero{top:74px;gap:10px}.say h2{font-size:27px}.say p:not(.track){font-size:15px}}
+@media (min-width:900px) and (max-height:700px){.hero{top:30px;gap:9px}.hero h1{font-size:36px}.hero .go{min-height:46px;margin-top:0}}
+@media (max-width:899px){main>section.demo:not(.film){justify-content:flex-start;padding-top:74px}.demo h2{font-size:28px}.demo .form{margin-top:16px;padding:20px}.form h3{font-size:24px;margin-bottom:10px}.form .field{margin-bottom:9px}.form input,.form .tel span{min-height:44px;height:44px}.form .privacy{font-size:12px;margin-top:8px}}
+@media (min-width:900px) and (max-height:800px){main>.demo{padding-block:76px 16px}.demo h2{font-size:34px}.demo .lead{margin:10px 0 2px;font-size:16px}.demo .finds li{padding-block:7px}.demo .finds span{font-size:14px}.demo .trustline{margin-top:10px;font-size:18px}.demo .form{padding:20px 28px}.form h3{font-size:24px;margin-bottom:10px}.form .field{margin-bottom:8px}.form input,.form .tel span{min-height:42px;height:42px}.form .privacy{font-size:12px;margin-top:8px}}
+@media (min-width:900px){
+  .desk{background:radial-gradient(100% 100% at 66% 42%,#a983cf,#8259ae 50%,#5d3a89)}
+  .say{left:max(40px,calc(50vw - 660px));width:min(39vw,600px)}
+  .say h2{font-size:clamp(40px,min(4.9vw,9vh),84px);line-height:1.08;margin:18px 0 24px}
+  .say p:not(.track){font-size:clamp(18px,min(1.55vw,2.8vh),24px);max-width:27em}
+  .say .track{font-size:clamp(12px,1vw,15px)}
+}
+@media (prefers-reduced-motion:reduce){.cue:after{animation:none}.eight>div,*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="grin" viewBox="0 0 120 40"><path d="M6 6Q60 66 114 6Q60 50 6 6Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 9l8-6M118 9l-8-6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="pentick" viewBox="0 0 28 28"><path d="M3 15l7 8L25 3" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="hdr" aria-hidden="true"></div>
+<a class="logo" href="https://digitalmoonshot.com/" target="_blank" rel="noopener"><img src="https://digitalmoonshot.com/assets/images/digital-service-provider-in-bangalore.svg" alt="Moonshot" width="124" height="48"></a>
+<div class="bar"><a href="#demo" data-cta="header">Book a demo</a><button type="button" id="menuOpen" aria-haspopup="dialog" aria-label="Menu"><i aria-hidden="true"></i></button></div>
+<dialog class="drawer" id="drawer" aria-label="Menu">
+  <a href="https://www.appinessworld.com/" target="_blank" rel="noopener"><img src="appiness-logo-high.webp" alt="Appiness" width="128" height="45"></a>
+  <button type="button" class="x" id="menuClose" aria-label="Close menu">&times;</button>
+  <nav><ul><li><a href="https://www.appinessworld.com/" target="_blank" rel="noopener">Home</a></li><li><a href="https://www.appinessworld.com/consulting-and-strategy/" target="_blank" rel="noopener">Consulting &amp; Strategy</a></li><li><a href="https://www.appinessworld.com/enterprise-ai-solutions/" target="_blank" rel="noopener">AI for Enterprise</a></li><li><a href="https://www.appinessworld.com/transformation/" target="_blank" rel="noopener">Transformation</a></li><li><a href="https://www.appinessworld.com/innovation/" target="_blank" rel="noopener">Innovation</a></li><li><a href="https://www.appinessworld.com/global-capability-center/" target="_blank" rel="noopener">Global Capability Center</a></li></ul><ul><li><a href="https://www.appinessworld.com/services/" target="_blank" rel="noopener">Services</a></li><li><a href="https://www.appinessworld.com/technologies/" target="_blank" rel="noopener">Technologies</a></li><li><a href="https://www.appinessworld.com/careers/" target="_blank" rel="noopener">Careers</a></li><li><a href="https://www.appinessworld.com/case-studies/" target="_blank" rel="noopener">Case Studies</a></li><li><a href="https://www.appinessworld.com/blogs/" target="_blank" rel="noopener">Blogs</a></li></ul><ul><li><a href="https://www.appinessworld.com/about-us/" target="_blank" rel="noopener">About Us</a></li><li><a href="https://employee.appinessworld.com/login" target="_blank" rel="noopener">Employee Login</a></li></ul></nav>
+  <a class="solid" href="#demo" data-cta="menu">Contact Us</a>
+</dialog>
+
+<main>
+<!-- THE STORY: one sticky screen, driven by scroll -->
+<section class="film" id="story" aria-label="The story of one patient file">
+  <div class="pin">
+    <div class="desk" id="desk">
+      <div class="slats" id="slats"></div>
+      <div class="world" id="world" aria-hidden="true">
+        <div class="o pills" data-o="pills"><i></i><i></i><i class="gone"></i><i></i><i></i><i class="gone"></i></div>
+        <div class="o idc" data-o="idc"><b>Health ID</b><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM2 26c1-14 19-14 20 0"/></svg></i>Priya Sharma<br>Age 34<br>Sample card</div>
+        <div class="o copy" data-o="c0"><div class="sheet"><b>Hospital record</b><div class="rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="tagl">Records</span></div>
+        <div class="o copy rx" data-o="c1"><div class="sheet"><b>Rx</b><em>Metformin 500 mg<br>twice a day<br>30 days</em></div><span class="tagl">Pharmacy</span></div>
+        <div class="o copy claim" data-o="c2"><div class="sheet"><b>Claim form</b><table><tr><td><td><tr><td><td><tr><td colspan="2"><tr><td><td><tr><td><td></table><s>TPA</s></div><span class="tagl">Insurance</span></div>
+        <div class="o copy" data-o="c3"><div class="dev chat"><p>Your lab report is ready.</p><p>Please send it here</p><p>report.pdf</p></div><span class="tagl">WhatsApp</span></div>
+        <div class="o copy" data-o="c4"><div class="dev disk"><u></u><i></i><b>Backup<br>2019 to now</b></div><span class="tagl">Backups</span></div>
+        <div class="o file" data-o="file">
+          <div class="back"></div>
+          <div class="form1 doc sheet"><h4>Registration <small>OPD</small></h4><div class="ln"></div>
+            <span class="fl">Name<i>Priya Sharma</i></span><span class="fl">Phone<i>98xxx xx210</i></span><span class="fl">Date of birth<i>14 March 1992</i></span><span class="fl">Reason for visit<i>Blood test</i></span><span class="fl">Health history<i>Diabetes, since 2021</i></span>
+            <p class="agree"><u><svg><use href="#pentick"/></svg></u>I agree to share these details with the hospital.</p></div>
+          <div class="cover" id="cover"><div class="front"><svg viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><b>Patient file</b><div class="lab"><span>Priya Sharma</span>Outpatient, blood test</div></div><div class="in"></div></div>
+        </div>
+        <div class="o pen" data-o="pen"></div>
+        <div class="dim2"></div>
+        <div class="o report doc sheet" data-o="report"><h4>Lab report <small>Page 1 of 1</small></h4><div class="ln"></div>
+          <div class="r"><span>Patient</span><b class="bar1">Priya Sharma, 34</b></div><div class="r"><span>Born</span><b class="bar1">14 March 1992</b></div><div class="r"><span>Address</span><b class="bar1">Indiranagar, Bengaluru</b></div>
+          <div class="r t hd"><span>Test</span><span>Result</span><span></span></div>
+          <div class="r t"><b class="bar1">HbA1c</b><b class="bar1">9.1 %</b><b class="bar1">High</b></div><div class="r t"><b class="bar1">Fasting glucose</b><b class="bar1">182</b><b class="bar1">High</b></div><div class="r t"><b class="bar1">TSH</b><b class="bar1">6.2</b><b class="bar1">High</b></div>
+          <p class="sg">For the patient and the treating doctor only.</p><span class="tagl">Lab</span></div>
+      </div>
+      <div class="dim" id="dim"></div>
+    </div>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="scrim" id="scrim"></div>
+    <div class="noise"></div>
+
+    <div class="shade" id="shade"></div>
+
+    <div class="hero" id="hero">
+      <p class="track">DPDP for Indian hospitals</p>
+      <h1>Exposed patient data could cost you up to <b>₹250 crore</b></h1>
+      <p>Are you aware of how many customer touchpoints expose your business to data privacy risks?</p>
+      <a class="go" href="#demo" data-cta="hero">Book a demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="vh" role="timer" id="spoken"></div>
+    </div>
+    <p class="cue" id="cue">Scroll to follow one file</p>
+
+    <div class="say" data-at="2.25 2.5 3.05 3.25"><p class="track">The patient</p><h2>Priya came in for a blood test.</h2><p>At the front desk she gave her name, her number and her health history. She didn't think twice.</p></div>
+    <div class="say" data-at="3.6 3.9 4.75 5"><p class="track">What is DPDP?</p><h2>The law calls that your responsibility.</h2><p>The Digital Personal Data Protection Act sets how hospitals collect, use, share and protect patient details. It starts here: tell her what you collect, and why, in plain words.</p></div>
+    <div class="say" data-at="5.4 5.7 6.45 6.7"><p class="track">The touchpoints</p><h2>One visit. Six copies.</h2><p>By evening her details are in your records, the lab, the pharmacy, her insurer, WhatsApp and a backup. You answer for every one, vendors included.</p></div>
+    <div class="say" data-at="7.2 7.5 8.3 8.55"><p class="track">The weak spot</p><h2>Then one report gets out.</h2><p>A shared login. An old backup. A forwarded PDF. Priya can change a password. She can't change her diagnosis.</p></div>
+    <div class="say" data-at="8.75 9 9.75 10"><p class="track">The most it can cost</p><h2 class="crore"><span aria-hidden="true">₹<span id="crore">250</span></span><span class="vh">₹250</span><small>crore</small></h2><p>That is the maximum penalty for failing to keep personal data secure. Not reporting a breach can cost up to ₹200 crore.</p></div>
+    <div class="say" data-at="10.35 10.65 11.45 11.7"><p class="track">With Appiness</p><h2>It doesn't have to end that way.</h2><p>Same patient, same file. This time every copy is known, locked and accounted for.</p></div>
+    <div class="wash" id="wash" style="background:var(--teal-d);opacity:0;z-index:9;pointer-events:none"></div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div>
+      <h2>Your website is secure. But is it DPDP compliant?</h2>
+      <p class="lead">With our DPDP Readiness Assessment, discover:</p>
+      <ol class="finds">
+        <li><b>Your current compliance readiness.</b><span>Where you stand today against the DPDP Act and Rules.</span></li>
+        <li><b>Identify gaps in patient data protection.</b><span>Weak spots across records, lab, pharmacy, apps and vendors.</span></li>
+        <li><b>Discover areas that need immediate attention.</b><span>What carries the most risk, so it gets fixed first.</span></li>
+        <li><b>Get a practical roadmap to improve compliance.</b><span>Clear steps and owners, planned around May 2027.</span></li>
+      </ol>
+      <p class="trustline">Your patients trust you with their data. Are you protecting that trust?</p>
+    </div>
+    <div class="form">
+      <form id="form" novalidate>
+        <h3>Book your free demo</h3>
+        
+        <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-e"><p class="err" id="name-e" hidden></p></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required aria-describedby="email-e"><p class="err" id="email-e" hidden></p></div>
+        <div class="field"><label for="phone">Phone number</label><div class="tel"><span aria-hidden="true">+91</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit number" required aria-describedby="phone-e"></div><p class="err" id="phone-e" hidden></p></div>
+        <button class="go dark btn" type="submit"><span id="submitText">Book your free demo</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <p class="status" id="status" role="alert" hidden></p>
+        <p class="privacy">We use these details to contact you about your DPDP demo. Read our <a href="https://www.appinessworld.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden>
+        <svg aria-hidden="true"><use href="#grin"/></svg>
+        <h3>Your demo request is in</h3>
+        <p>Our team will contact you to fix a time. If it is urgent, call <a href="tel:+919606222779">+91 96062 22779</a>.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW WE HELP: a clipboard whose pages turn as you scroll -->
+<section class="film" id="board" aria-label="How Appiness gets your hospital ready">
+  <div class="pin">
+    <div class="slats"></div>
+    <div class="world" id="world2">
+      <div class="o clip" id="clip"><div class="wood"></div>
+        <div class="page sheet"><h4>Evidence pack</h4><p class="ex">Example</p><div class="it">Consent records<em class="g">Ready</em></div><div class="it">Security retest<em class="g">Ready</em></div><div class="it">Vendor checks<em class="g">Ready</em></div><div class="it">Breach drill<em class="m">Every 6 months</em></div><p class="log">When an auditor or the Board asks, you open this. Nobody spends a week hunting for proof.</p></div>
+        <div class="page sheet"><h4>Priya's consent</h4><p class="ex">Example. Try the switches.</p><div class="it"><span>Test results<small>Sent to her phone</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Test results"></button></div><div class="it"><span>Visit reminders<small>By SMS or WhatsApp</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="Visit reminders"></button></div><div class="it"><span>Health offers<small>Packages and discounts</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Health offers"></button></div><p class="log" id="log" aria-live="polite">Saying no is as easy as saying yes, and every choice is recorded.</p></div>
+        <div class="page sheet"><h4>Your roadmap</h4><p class="ex">Example</p><div class="gantt"><u><span>May 2027</span></u><p>Close open database<i style="--x:0%;--w:22%;--c:#c5402f"></i></p><p>Fix consent notice<i style="--x:12%;--w:34%;--c:#51207c"></i></p><p>Vendor contracts<i style="--x:26%;--w:46%;--c:#783dad"></i></p><p>Staff training<i style="--x:58%;--w:40%;--c:#b49ec7"></i></p></div></div>
+        <div class="page sheet"><h4>Gap assessment</h4><p class="ex">Example</p><div class="it">Encryption<em class="g">In place</em></div><div class="it">Staff access to records<em class="m">Partial</em></div><div class="it">Consent notice<em class="b">Gap</em></div><div class="it">Patient portal<em class="b">Gap</em></div><div class="it">Breach reporting<em class="m">Partial</em></div></div>
+        <div class="page sheet"><h4>Where Priya's data lives</h4><p class="ex">Example</p><div class="it">Hospital records<em>Known</em></div><div class="it">Lab system<em>Known</em></div><div class="it">Pharmacy and insurer<em>Known</em></div><div class="it">WhatsApp and SMS<em class="m">Shared</em></div><div class="it"><span>Old backup<small>Nobody knew of it</small></span><em class="b">Found</em></div></div>
+        <div class="metal"></div>
+      </div>
+    </div>
+    <div class="noise"></div>
+    <div class="say" data-s="0"><p class="track">How Appiness helps</p><h2>Discover</h2><p>We trace patient data through every app, database, backup and vendor, including the copies nobody remembers.</p></div>
+    <div class="say" data-s="1"><p class="track">How Appiness helps</p><h2>Assess</h2><p>We test your web, mobile, API and cloud systems, then measure them against the Act and Rules.</p></div>
+    <div class="say" data-s="2"><p class="track">How Appiness helps</p><h2>Prioritise</h2><p>You see what must close before May 2027, what can follow, and who owns each item.</p></div>
+    <div class="say" data-s="3"><p class="track">How Appiness helps</p><h2>Remediate</h2><p>We build the consent flows, fix the weak spots and wire up the logs. Then we test it all again.</p></div>
+    <div class="say" data-s="4"><p class="track">How Appiness helps</p><h2>Sustain</h2><p>We keep testing and keep your proof current, ready for an auditor or the Board.</p></div>
+    <nav class="dock" id="dock" aria-label="Steps"><button type="button">Discover</button><button type="button">Assess</button><button type="button">Prioritise</button><button type="button">Remediate</button><button type="button">Sustain</button></nav>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="wrap">
+    <div class="eight" aria-hidden="true"><div id="eight"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div></div>
+    <div><h2>Trusted Healthcare Expertise Across 8 of India's Top 10 Hospitals.</h2><ul class="wards" id="wards" aria-hidden="true"></ul></div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Questions hospitals ask</h2>
+    <div>
+      <details name="q"><summary>Does DPDP apply to our hospital?</summary><p>Very likely, yes. If you handle patients' personal data in digital form, the Act covers you. That includes paper forms you later scan or type in.</p></details>
+      <details name="q"><summary>When do we need to be ready?</summary><p>The main duties apply from 13 May 2027. Mapping data, fixing systems and updating vendor contracts all take time, so the work needs to start well before that.</p></details>
+      <details name="q"><summary>Do we need consent in an emergency?</summary><p>The Act allows some uses without consent, such as responding to a medical emergency that threatens life. Everyday uses like reminders and health offers need their own basis. Your counsel should confirm each case.</p></details>
+      <details name="q"><summary>If our lab or software vendor leaks data, are we responsible?</summary><p>Your hospital stays responsible for the patient data its vendors process on its behalf. That is why we check vendor data flows as well as your own systems.</p></details>
+      <details name="q"><summary>Will we get a DPDP certificate?</summary><p>No. We don't issue an official DPDP certificate. You get tested systems, a clear roadmap and an evidence pack you can show an auditor or the Board.</p></details>
+      <details name="q"><summary>Do you give legal advice?</summary><p>We are not a law firm. We work alongside your counsel and show them what your hospital systems really do.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="dawn" id="dawn">
+  <canvas id="sky2" aria-hidden="true"></canvas>
+  <div><h2 id="endTitle">Keep the promise</h2><p>Start with a short conversation about where your patient data lives today. We will tell you plainly how far you are from ready.</p><a class="go dark" href="#demo" data-cta="closing">Book a demo <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+</section>
+</main>
+<footer><div class="wrap">
+    <div class="contact">
+      <p>For Enquiries: <a href="mailto:info@appinessworld.com">info@appinessworld.com</a><br>For Careers: <a href="mailto:careers@appinessworld.com">careers@appinessworld.com</a><br>Phone Number: <a href="tel:+919606222779">+91 960 622 2779</a></p>
+      <div class="social"><a href="https://www.facebook.com/appinessworld" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/facebookappiness.webp" alt="Facebook" width="32" height="32" loading="lazy"></a><a href="https://x.com/appinessworld" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/twitterappi.webp" alt="X" width="32" height="32" loading="lazy"></a><a href="https://www.linkedin.com/company/appiness-interactive-pvt-ltd-/" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/linked-inappi.webp" alt="LinkedIn" width="32" height="32" loading="lazy"></a><a href="https://www.youtube.com/user/appinessworld" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/you-tubeappi.webp" alt="YouTube" width="32" height="32" loading="lazy"></a><a href="https://www.instagram.com/appiness_world/" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/instagramappi.webp" alt="Instagram" width="32" height="32" loading="lazy"></a></div>
+    </div>
+    <nav class="legal" aria-label="Legal"><a href="https://www.appinessworld.com/terms-and-condition/" target="_blank" rel="noopener">Terms &amp; Conditions</a><a href="https://www.appinessworld.com/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a><a href="https://www.appinessworld.com/cookie-policy/" target="_blank" rel="noopener">Cookie Policy</a><a href="https://www.appinessworld.com/copyright/" target="_blank" rel="noopener">Copyright</a><a href="https://www.appinessworld.com/assets/images/iso-appiness-interactive-private%20limited-iso-9001-2015.pdf" target="_blank" rel="noopener">ISO 9001:2015</a><span>© 2026 appiness</span></nav>
+    <p class="note">This page is general information, not legal advice. Appiness supports technical and operational readiness; legal interpretation stays with your counsel.</p>
+</div></footer>
+
+<script>
+/* ---------- Settings your developer needs ---------- */
+const CONFIG = {
+  formEndpoint: "",   // URL that receives the lead as a form POST. While empty, nothing is sent.
+  deadline: "2027-05-13T00:00:00+05:30"
+};
+const $ = id => document.getElementById(id), $$ = (q, n = document) => [...n.querySelectorAll(q)];
+const params = new URLSearchParams(location.search);
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function track(event, data = {}) {
+  (window.dataLayer = window.dataLayer || []).push({ event, version: "v2", ...data });
+  if (window.fbq) event === "demo_submitted" ? fbq("track", "Lead") : fbq("trackCustom", event, data);
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-cta]"); if (a) track("demo_cta_click", { place: a.dataset.cta }); });
+$("menuOpen").onclick = () => $("drawer").showModal();
+$("drawer").addEventListener("click", e => { if (e.target === $("drawer") || e.target.closest("#menuClose, a")) $("drawer").close(); });
+
+/* ---------- Small maths ---------- */
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const mix = (a, b, f) => a + (b - a) * f;
+const ease = f => f * f * (3 - 2 * f);
+const span = (t, a, b) => ease(clamp((t - a) / (b - a)));
+/* keyframes: [time, value] pairs, eased between each */
+const key = (t, ks) => { for (let i = 1; i < ks.length; i++) if (t < ks[i][0]) return mix(ks[i - 1][1], ks[i][1], span(t, ks[i - 1][0], ks[i][0])); return ks.at(-1)[1]; };
+
+/* ---------- Countdown, shown as the lit sign on the hospital roof ---------- */
+const end = new Date(CONFIG.deadline), pad = n => String(n).padStart(2, "0");
+let sign = ["", ""], spokenAt = "";
+function tick() {
+  const s = Math.floor(Math.max(0, end - Date.now()) / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24;
+  sign = s ? [`${d} days ${pad(h)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`, "until DPDP duties apply, 13 May 2027"] : ["DPDP is in force", "the main duties now apply"];
+  const say = s ? `${d} days, ${h} hours until DPDP duties apply on 13 May 2027` : sign.join(", ");
+  if (say !== spokenAt) $("spoken").textContent = spokenAt = say;
+}
+
+/* ---------- The hospital, drawn in code. y goes up from the ground ---------- */
+const rnd = (seed => () => (seed = seed * 16807 % 2147483647) / 2147483647)(77);
+const FL = 44, WINS = [], TREES = [], CITY = [], STARS = [];
+const wing = (x0, n, floors) => { for (let f = 1; f < floors; f++) for (let i = 0; i < n; i++) WINS.push({ x: x0 + i * 42, y: f * FL + 9, w: 28, h: 27, r: rnd(), k: rnd() }); };
+wing(-713, 12, 7); wing(217, 12, 7);
+for (let f = 1; f < 10; f++) for (let i = 0; i < 9; i++) WINS.push({ x: -184 + i * 42, y: f * FL + 9, w: 32, h: 27, r: rnd(), k: rnd(), hero: f === 6 && i === 5 });
+const HERO = WINS.find(w => w.hero), FILE = { x: HERO.x + 15, y: HERO.y + 10.4, w: 5, h: 6.63 };
+for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1; TREES.push([s * (170 + rnd() * 1000), 6 + rnd() * 34, 16 + rnd() * 26]); }
+for (let x = -1900; x < 1900; x += 50 + rnd() * 50) CITY.push([x, 60 + rnd() * 210, 50 + rnd() * 60]);
+for (let i = 0; i < 60; i++) STARS.push([rnd(), rnd() * .5, rnd()]);
+function fit(cv) {
+  const r = Math.min(2, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
+  const c = cv.getContext("2d"); c.setTransform(r, 0, 0, r, 0, 0); return [c, w, h];
+}
+const home = (W, H, under = 0) => { const y = H - Math.max(58, H * .07), z = Math.min(H * .41 / 566, W < 900 ? W * .9 / 390 : 9); return { z: under ? Math.max(Math.min(z, (y - under - 6) / 545), z * .5) : z, x: W / 2, y }; };
+function hospital(c, W, H, cam, day) {
+  const { z, x: ox, y: oy } = cam, X = x => ox + x * z, Y = y => oy - y * z;
+  const box = (x, y, w, h, f) => { const l = X(x), t = Y(y + h); if (l > W || t > H || l + w * z < 0 || t + h * z < 0) return; c.fillStyle = f; c.fillRect(l, t, w * z, h * z); };
+  const grad = (x0, y0, x1, y1, ...s) => { const g = c.createLinearGradient(x0, y0, x1, y1); s.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
+  c.fillStyle = day ? grad(0, 0, 0, H, [0, "#a97bd1"], [.5, "#d5c1e7"], [.8, "#fbe6cd"], [1, "#f7cfa4"]) : grad(0, 0, 0, H, [0, "#23093b"], [.38, "#491b72"], [.68, "#8859b2"], [.88, "#f0bd8c"], [1, "#e99a66"]);
+  c.fillRect(0, 0, W, H);
+  if (!day) STARS.forEach(([x, y, a]) => { c.fillStyle = `rgba(255,255,255,${a * .55 * (1 - y * 1.9)})`; c.fillRect(x * W, y * H, 1.6, 1.6); });
+  /* thin evening cloud */
+  c.save(); c.globalAlpha = day ? .55 : .2; [[.18, .5, .42], [.8, .42, .5], [.56, .64, .6]].forEach(([x, y, w]) => { c.save(); c.translate(x * W, y * H); c.scale(w * W, H * .028); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, "#ffe3c4"); g.addColorStop(1, "#ffe3c400"); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); }); c.restore();
+  const haze = day ? "#c0a8d5" : "#724a96"; CITY.forEach(([x, h, w]) => box(x * .8, 0, w, h * .9, haze));
+  const wall = day ? ["#f5f3f7", "#e6dfec"] : ["#542c78", "#472268"], slab = day ? "#ffffff" : "#774b9e", dark = day ? "#ccbed9" : "#351551";
+  /* wings, then the taller central block */
+  [[-735, 520, 308, 0], [215, 520, 308, 0], [-215, 430, 440, 1]].forEach(([x, w, h, main]) => {
+    if (main) { box(x - 16, 0, 16, 308, day ? "#200a3422" : "#11031d66"); box(x + w, 0, 16, 308, day ? "#200a3422" : "#11031d66"); }
+    box(x, 0, w, h, wall[main ? 0 : 1]); box(x - 5, h, w + 10, 8, slab); box(x, h - 5, w, 5, dark);
+    for (let f = 1; f * FL < h - 4; f++) { box(x, f * FL, w, 3, slab); box(x, f * FL - 2.5, w, 2.5, dark); }
+  });
+  WINS.forEach(q => {
+    const l = X(q.x), t = Y(q.y + q.h), w = q.w * z, h = q.h * z;
+    if (l > W || t > H || l + w < 0 || t + h < 0) return;
+    const lit = q.hero || day ? 1 : q.r < .47;
+    c.fillStyle = dark; c.fillRect(l - 1.6 * z, t - 1.6 * z, w + 3.2 * z, h + 3.2 * z);
+    c.fillStyle = lit ? (q.hero ? "#ffd9a3" : day ? (q.k > .5 ? "#ffe6bf" : "#deceed") : q.k > .75 ? "#e8d8f6" : q.k > .3 ? "#ffcf94" : "#f0b478") : q.k > .5 ? "#30114b" : "#3b175b";
+    c.fillRect(l, t, w, h);
+    if (q.hero && z > 1.6) room(c, X, Y, z);
+    else if (lit) { c.fillStyle = day ? "#ffffff66" : "#8a4f2433"; const b = h * (q.k * .6); c.fillRect(l, t, w, b); if (z > 1.4) { c.fillStyle = "#5e3a2255"; c.fillRect(l + w * q.r, t + h * .62, w * .3, h * .38); } }
+    else { c.fillStyle = "#9c6dc626"; c.beginPath(); c.moveTo(l, t + h); c.lineTo(l + w * .55, t); c.lineTo(l + w * .8, t); c.lineTo(l + w * .25, t + h); c.fill(); }
+    if (!q.hero) { c.fillStyle = dark; c.fillRect(l + w / 2 - .6 * z, t, 1.2 * z, h); }
+  });
+  if (z < 14) {
+    /* evening light from the left, darkness from the ground */
+    if (!day) { c.fillStyle = grad(X(-735), 0, X(735), 0, [0, "#ffb87a40"], [.35, "#ffb87a14"], [.36, "#ffb87a30"], [.62, "#1a052c26"], [1, "#1a052c8c"]); c.fillRect(X(-735), Y(308), 1470 * z, 308 * z); c.fillRect(X(-215), Y(440), 430 * z, 132 * z); }
+    /* entrance */
+    box(-120, 0, 240, 38, day ? "#deceed" : "#ffdcae"); for (let i = -110; i <= 110; i += 22) box(i - 1, 0, 2, 38, dark); box(-138, 38, 276, 10, slab); box(-138, 36, 276, 3, dark); [-128, -64, 60, 124].forEach(x => box(x, 0, 5, 38, slab));
+    const cs = day ? "#51207c" : "#fff"; if (!day) { c.shadowColor = "#e1bfff"; c.shadowBlur = 14 * z; } box(-4, 51, 8, 26, cs); box(-13, 60, 26, 8, cs); c.shadowBlur = 0;
+    /* roof sign with the countdown */
+    const k = W < 900 ? 1.12 : .9; [-150, -50, 50, 150].forEach(x => box(x, 448, 3, 24, day ? "#907ca2" : "#2b0f44"));
+    if (sign[0]) {
+      c.textAlign = "center"; c.textBaseline = "alphabetic"; c.fillStyle = day ? "#200a34" : "#fff";
+      if (!day) { c.shadowColor = "#ffb566"; c.shadowBlur = 16 * z; }
+      c.font = `800 ${43 * k * z}px "Sora",sans-serif`; c.fillText(sign[0], X(0), Y(481 + 25 * k)); c.shadowBlur = 0;
+      c.font = `700 ${17.5 * k * z}px "Sora",sans-serif`; c.fillText(sign[1], X(0), Y(481)); c.shadowBlur = 0;
+    }
+    /* ground and trees */
+    c.fillStyle = day ? "#886ca1" : grad(0, Y(0), 0, H, [0, "#260c3e"], [1, "#160525"]); c.fillRect(0, Y(0), W, H);
+    if (!day) { c.fillStyle = grad(0, Y(0), 0, Y(-46), [0, "#ffcf9470"], [1, "#ffcf9400"]); c.fillRect(X(-120), Y(0), 240 * z, 46 * z); }
+    TREES.forEach(([x, y, r], i) => { box(x - 1.5, 0, 3, y, day ? "#583c71" : "#130420"); c.fillStyle = day ? ["#6c4c88", "#7d5e99", "#5d3e79"][i % 3] : ["#1b072d", "#220a37", "#160525"][i % 3]; c.beginPath(); c.arc(X(x), Y(y), r * z, 0, 7); c.arc(X(x + r * .7), Y(y - r * .3), r * .7 * z, 0, 7); c.arc(X(x - r * .7), Y(y - r * .25), r * .65 * z, 0, 7); c.fill(); });
+  }
+}
+/* Inside the lit window: a lamp, a counter, and the file the story follows */
+function room(c, X, Y, z) {
+  const { x, y, w, h } = HERO, R = (a, b, ww, hh, f) => { c.fillStyle = f; c.fillRect(X(a), Y(b + hh), ww * z, hh * z); };
+  c.save(); c.beginPath(); c.rect(X(x), Y(y + h), w * z, h * z); c.clip();
+  const g = c.createRadialGradient(X(x + 24), Y(y + 17), 0, X(x + 24), Y(y + 17), 24 * z); g.addColorStop(0, "#fff0d2"); g.addColorStop(.35, "#ffd9a0"); g.addColorStop(1, "#b9713c"); c.fillStyle = g; c.fillRect(X(x), Y(y + h), w * z, h * z);
+  R(x + 2.5, y + 7, 7, 15, "#8d502c59"); R(x + 3.2, y + 16.4, 5.6, .5, "#6b391d73"); R(x + 3.2, y + 12, 5.6, .5, "#6b391d73");
+  [[3.6, 3, "#783dad"], [4.7, 3.4, "#efe9f4"], [5.8, 2.8, "#c96a45"], [7, 3.2, "#51207c"]].forEach(([a, hh, f]) => R(x + a, y + 12.5, .9, hh, f));
+  c.fillStyle = "#51207c"; c.beginPath(); c.moveTo(X(x + 22.4), Y(y + 18.4)); c.lineTo(X(x + 25.6), Y(y + 18.4)); c.lineTo(X(x + 27.2), Y(y + 14.6)); c.lineTo(X(x + 20.8), Y(y + 14.6)); c.fill(); R(x + 23.8, y + 7, .4, 7.6, "#30114b"); R(x + 22.6, y + 7, 2.8, .4, "#30114b");
+  R(x, y, w, 7.1, "#7a4526"); R(x, y + 6.7, w, .4, "#e8a873");
+  const f = FILE; R(f.x - f.w / 2 + .25, f.y - f.h / 2 - .25, f.w, f.h, "#4a240f66"); R(f.x - f.w / 2, f.y - f.h / 2, f.w, f.h, "#783dad"); R(f.x - f.w / 2, f.y + f.h / 2 - .5, f.w, .5, "#4a1d72");
+  /* the same cross and name label as the real cover, so the cut is invisible */
+  const q = 5 / 488, fx = f.x - f.w / 2, ft = f.y + f.h / 2, B = (a, b, ww, hh, col) => R(fx + (a + 14) * q, ft - (b + hh + 12) * q, ww * q, hh * q, col);
+  B(222, 74, 16, 48, "#250a3d"); B(206, 90, 48, 16, "#250a3d"); B(225, 77, 10, 42, "#834ab5"); B(209, 93, 42, 10, "#834ab5"); B(72, 288, 288, 148, "#250a3d"); B(74, 290, 284, 144, "#f6f4f8");
+  c.fillStyle = "#250a3d"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `${56 * q * z}px "Sora",sans-serif`; c.fillText("Patient file", X(f.x), Y(ft - 204 * q)); c.textAlign = "left"; c.fillStyle = "#4e1580"; c.font = `600 ${38 * q * z}px Caveat,cursive`; c.fillText("Priya Sharma", X(fx + 130 * q), Y(ft - 371 * q));
+  for (let i = 0; i < 6; i++) R(x, y + h - 1 - i * 1.1, w, .55, "#fff3df");
+  c.restore();
+}
+
+/* ---------- Story: t is the scene clock, set only by scroll ---------- */
+const LAST = 12.1, O = Object.fromEntries($$("[data-o]").map(n => [n.dataset.o, n]));
+const says = $$("#story .say").map(n => [n, n.dataset.at.split(" ").map(Number)]);
+const inks = $$(".fl i"), tickInk = document.querySelector(".agree svg"), bars = $$(".bar1"), tags = $$("#world .tagl");
+const STOPS = [0, 2.8, 4.8, 6.1, 7.95, 9.4, 11];
+const put = (n, x, y, s, r = 0, o = 1) => { n.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; n.style.opacity = o; n.style.visibility = o < .01 ? "hidden" : ""; };
+function caption(n, a, b, k, d, t, mid) {
+  const i = clamp((t - a) / (b - a)), o = clamp((t - k) / (d - k)), v = Math.min(i, 1 - o);
+  n.style.opacity = v; n.style.transform = `translateY(calc(${mid ? "-50% + " : ""}${(1 - ease(i)) * 34 - ease(o) * 34}px))`;
+}
+let W = 0, H = 0, phone = false;
+/* phones: the picture lives between the header and the tallest caption. Wide screens: right of the caption column */
+let capTop = 0, textEnd = 0;
+function zones() {
+  capTop = H - Math.max(...$$(".say").map(n => n.offsetHeight)) - 16;
+  textEnd = Math.max(...$$(".say").map(n => n.offsetLeft + n.offsetWidth));
+  const sh = $("shade");
+  if (phone) sh.style.background = `linear-gradient(0deg,#1c0f33 ${H - capTop + 4}px,#1c0f3300 ${H - capTop + 60}px)`;
+  else {
+    const n = $$("#story .say"), cx = n[0].offsetLeft + n[0].offsetWidth / 2, rx = n[0].offsetWidth * .9, ry = Math.max(...n.map(e => e.offsetHeight)) * 1.05;
+    sh.style.background = `radial-gradient(${rx}px ${ry}px at ${cx}px 50%,#241042f2 0,#241042d9 48%,#24104280 74%,#24104200 100%)`;
+  }
+}
+const stage = () => {
+  if (phone) { const area = capTop - 90; return { x: W / 2, y: 76 + area / 2, s: Math.min(W / 830, area / 900) }; }
+  return { x: textEnd + (W - textEnd) * .5, y: H * .52, s: Math.min((W - textEnd - 40) / 800, (H - 90) / 900) };
+};
+let skyDrawn = false;
+function story(t) {
+  const st = stage(), near = phone ? 1.32 : 1.16;
+  /* camera */
+  const cam = key(t, [[2.2, near], [3, near], [4.1, near * 1.04], [5, near], [5.8, 1]]);
+  const centre = 0;
+  const wx = mix(st.x, W / 2, centre), wy = mix(st.y, H / 2, centre), s = st.s * cam;
+  /* outside: fly to the window until the drawn file is exactly the size of the real one */
+  const skyO = 1 - span(t, 2.02, 2.3);
+  $("sky").style.opacity = skyO; $("sky").style.visibility = skyO < .01 ? "hidden" : "";
+  if (skyO > .01) {
+    const [c] = fit($("sky")), h = home(W, H, $("hero").offsetTop + $("hero").offsetHeight), f = span(t, .12, 2.15), z1 = 488 * st.s * near / FILE.w, z = h.z * Math.pow(z1 / h.z, f), m = Math.pow(f, .55);
+    const sx = mix(h.x + FILE.x * h.z, st.x, m), sy = mix(h.y - FILE.y * h.z, st.y, m);
+    hospital(c, W, H, { z, x: sx - FILE.x * z, y: sy + FILE.y * z }, false);
+  }
+  $("desk").style.visibility = t < 1.95 ? "hidden" : "";
+  $("shade").style.opacity = span(t, .45, .9) * (1 - span(t, 11.65, 12.05));
+  const ho = 1 - span(t, .08, .5); $("hero").style.opacity = ho; $("hero").style.transform = `translateY(${-60 * (1 - ho)}px)`; $("hero").style.visibility = ho < .02 ? "hidden" : ""; $("cue").style.opacity = 1 - span(t, 0, .2);
+
+  if (t >= 1.9) {
+    $("world").style.transform = `translate(${wx}px,${wy}px) scale(${s})`;
+    $("slats").style.transform = `rotate(${-17 + t * .7}deg) translateY(${t * 14}px)`;
+    /* the file */
+    const out = span(t, 5, 5.8), gone = span(t, 6.75, 7.2), back = span(t, 10.3, 10.9);
+    put(O.file, 0, -out * 14, mix(1, .5, out), mix(0, -3, out), 1 - gone);
+    const op = span(t, 3.05, 3.95); $("cover").style.transform = `translateZ(1px) rotateX(${op * 179}deg)`; $("cover").style.opacity = 1 - span(t, 4.9, 5.25);
+    inks.forEach((n, i) => n.style.clipPath = `inset(-20% ${100 - 100 * clamp((t - 3.72 - i * .15) / .17)}% -20% 0)`); tickInk.style.clipPath = `inset(0 ${100 - 100 * clamp((t - 4.55) / .12)}% 0 0)`;
+    /* props drift past at their own speed */
+    const far = phone ? .82 : 1;
+    put(O.pills, -430 * far - out * 500, 190 - (t - 2.2) * 34, 1, -19, phone ? 0 : 1 - out); put(O.idc, 395 * far + out * 500, 320 - (t - 2.2) * 26, 1, 12, 1 - out);
+    put(O.pen, mix(330 * far, 205, span(t, 3.5, 3.8)) + out * 700, mix(-430, mix(-420, -130, clamp((t - 3.72) / .85)), span(t, 3.4, 3.8)), 1, 24, 1 - out);
+    /* six copies leave the file */
+    [[-285, -292, -5], [-300, 2, 4], [-280, 296, -3], [292, 6, -4], [282, 298, 5]].forEach(([x, y, r], i) => { const f = span(t, 5.1 + i * .1, 5.75 + i * .1); put(O["c" + i], x * f, y * f, mix(.75, 1, f), r * f, Math.min(clamp(f * 5), 1 - gone)); });
+    const fly = span(t, 5.2, 5.9), big = span(t, 6.75, 7.3);
+    const rs = mix(mix(.3, .39, fly), near * (phone ? 1 : 1.02), big), num = span(t, 8.45, 8.9) * (1 - span(t, 9.95, 10.4));
+    put(O.report, mix(290 * fly, 0, big), mix(-292 * fly, 0, big), rs * 1, mix(5 * fly, -2.5, big) + back * 2.5, clamp(fly * 5));
+    
+    tags.forEach(n => n.style.opacity = span(t, 5.6, 5.9) * (1 - span(t, 6.6, 6.85))); O.report.lastElementChild.style.fontSize = "69px";
+    bars.forEach((n, i) => { const off = clamp((t - 7.35 - i * .055) / .16), on = clamp((t - 10.35 - i * .05) / .16); n.style.setProperty("--b", 1 - ease(off) + ease(on)); n.style.setProperty("--from", on ? "0%" : "100%"); });
+    $("dim").style.opacity = .55 * num; O.report.style.boxShadow = `0 18px 34px #11031d59,0 0 ${140 * span(t, 7.3, 8) * (1 - back)}px #ff6b4a8c`;
+    $("crore").textContent = Math.round(250 * ease(clamp((t - 8.75) / .55)));
+  }
+  says.forEach(([n, r]) => caption(n, ...r, t, !phone));
+  $("wash").style.opacity = span(t, 11.65, 12.05);
+}
+
+/* ---------- Clipboard ---------- */
+const pages = $$(".page").reverse(), steps = $$("#board .say"), tabs = $$("#dock button"), PER = 1;
+function board(t) { /* t runs 0 to 5 */
+  const st = stage(); const area = phone ? capTop - 160 : H - 190;
+  $("world2").style.transform = `translate(${st.x}px,${phone ? 84 + area / 2 : 76 + area / 2}px) scale(${Math.min(st.s * 1.3, area / 720, phone ? W / 560 : (W - textEnd - 60) / 540)})`;
+  $("clip").style.transform = `translateY(${(1 - span(t, -.6, .1)) * 260}px) rotate(${mix(4, -1.5, clamp(t / 5))}deg)`;
+  pages.forEach((p, i) => { const f = i < 4 ? span(t, i + .72, i + 1.12) : 0; p.style.transform = `translateZ(${(4 - i) * .3}px) rotateX(${f * 150}deg)`; p.style.visibility = f > .97 || i > Math.floor(t + .4) + 1 ? "hidden" : ""; p.inert = i !== clamp(Math.floor(t + .08), 0, 4); p.style.filter = f ? `brightness(${1 - .25 * f})` : ""; });
+  steps.forEach((n, i) => caption(n, i ? i - .06 : -.3, i ? i + .14 : 0, i < 4 ? i + .76 : 98, i < 4 ? i + .94 : 99, t, !phone));
+  const at = clamp(Math.floor(t), 0, 4);
+  tabs.forEach((b, i) => { b.style.setProperty("--f", clamp(t - i)); i === at ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); });
+}
+tabs.forEach((b, i) => b.onclick = () => { scrollTo({ top: $("board").offsetTop + (i + .3) * unit2, behavior: still ? "auto" : "smooth" }); track("step_viewed", { step: b.textContent }); });
+$$(".sw").forEach(s => s.onclick = () => { const on = s.getAttribute("aria-checked") !== "true"; s.setAttribute("aria-checked", on); $("log").textContent = `${s.getAttribute("aria-label")}: ${on ? "allowed" : "withdrawn"}. Saved with the date and time.`; });
+
+/* ---------- Scroll drives everything, with a little glide ---------- */
+let unit = 0, unit2 = 0, now1 = 0, now2 = -1, raf = 0;
+const goal = () => [clamp((scrollY - $("story").offsetTop) / unit, 0, LAST), clamp((scrollY - $("board").offsetTop) / unit2, -1.2, 5)];
+const snap = t => STOPS.reduce((a, b) => Math.abs(b - t) < Math.abs(a - t) ? b : a);
+function frame() {
+  raf = 0; let [a, b] = goal();
+  if (still) { a = snap(a); b = b < 0 ? 0 : Math.min(4, Math.floor(b)) + .3; }
+  const g = still || Math.abs(a - now1) > 3 ? 1 : .16;
+  now1 = Math.abs(a - now1) < .0008 ? a : mix(now1, a, g); now2 = Math.abs(b - now2) < .0008 ? b : mix(now2, b, still || Math.abs(b - now2) > 3 ? 1 : .16);
+  if (scrollY < $("board").offsetTop + H) story(now1);
+  if (scrollY > $("board").offsetTop - H) board(now2);
+  if (now1 !== a || now2 !== b) raf = requestAnimationFrame(frame);
+}
+const ask = () => { raf = raf || requestAnimationFrame(frame); };
+function tone() { const y = 40, lit = ["board", "trust", "dawn"].some(id => { const r = $(id).getBoundingClientRect(); return r.top <= y && r.bottom > y; }) || (r => r.top <= y && r.bottom > y)(document.querySelector(".faq").getBoundingClientRect()); document.body.classList.toggle("light", lit);
+  const sec = $$("main > section:not(.film)").find(n => { const r = n.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+  document.body.classList.toggle("top", scrollY < innerHeight * .5); document.body.classList.toggle("solid", !!sec && sec.id !== "dawn");
+  if (sec) document.body.style.setProperty("--hdr", getComputedStyle(sec).backgroundColor); }
+function size(force) {
+  const w = innerWidth, h = document.querySelector(".pin").clientHeight;
+  if (!force && w === W && h === H) return;
+  W = w; H = h; phone = w < 900; unit = H * (phone ? .72 : .8); unit2 = H * (phone ? .8 : .9);
+  $("story").style.height = LAST * unit + H + "px"; $("board").style.height = 5 * unit2 + H + "px";
+  zones(); dawn(); frame();
+}
+function dawn() { const [c, w, h] = fit($("sky2")); hospital(c, w, h, home(w, h), true); }
+addEventListener("scroll", () => { ask(); tone(); }, { passive: true });
+addEventListener("resize", () => size());
+tick(); size(true); tone();
+document.fonts.ready.then(() => size(true));
+setInterval(() => { tick(); if (scrollY < H) ask(); if ($("dawn").getBoundingClientRect().top < H) dawn(); }, 1000);
+
+/* ---------- One wheel, swipe or key press moves one scene, and the animation plays on the way ---------- */
+function fitDemo() {
+  const d = $("demo"), h = d.querySelector("h2"), f = d.querySelector(".form"), lead = d.querySelector(".lead"), end = d.querySelector(".trustline");
+  d.style.paddingTop = lead.style.marginTop = d.style.minHeight = d.style.paddingBottom = "";
+  if (!phone) return;
+  const vh = innerHeight, head = 74, box = (a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().top;
+  const first = box(h, f), second = box(lead, end);
+  const pad = Math.max(head, head + (vh - head - first) / 2), pad2 = Math.max(head, head + (vh - head - second) / 2);
+  d.style.paddingTop = pad + "px"; d.style.paddingBottom = "0px";
+  lead.style.marginTop = Math.max(24, vh - pad - first + pad2) + "px";
+  d.style.minHeight = vh * 2 + "px";
+}
+addEventListener("resize", fitDemo); addEventListener("load", fitDemo); document.fonts.ready.then(fitDemo);
+function stops() {
+  const y = [...STOPS.map(t => t * unit), ...[0, 1, 2, 3, 4].map(i => $("board").offsetTop + (i + .3) * unit2)];
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $$("main > section:not(.film), footer").forEach(sec => {
+    const top = sec.getBoundingClientRect().top + scrollY, last = top + sec.offsetHeight - innerHeight;
+    y.push(top);
+    if (sec.id === "demo" && phone) { fitDemo(); y.push(top + innerHeight); return; }
+    /* a section taller than the screen takes a second step instead of being skipped */
+    for (let p = top + innerHeight * .8; p < last; p += innerHeight * .8) y.push(p);
+    if (last > top + 40) y.push(last);
+  });
+  return [...new Set(y.map(v => Math.round(Math.min(v, max))))].sort((a, b) => a - b);
+}
+let moving = false, anim = 0, lastWheel = 0, lastSize = 0, movedAt = 0, held = false, settle = 0;
+function move(dir) {
+  const list = stops(), from = scrollY;
+  const to = dir > 0 ? list.find(v => v > from + 8) : [...list].reverse().find(v => v < from - 8);
+  if (to === undefined) return;
+  if (still) return scrollTo(0, to);
+  moving = true; movedAt = performance.now();
+  const film = Math.max(from, to) <= STOPS[STOPS.length - 1] * unit + 2, dur = film ? Math.min(2600, Math.max(1100, Math.abs(to - from) / unit * 850)) : Math.min(1300, 550 + Math.abs(to - from) * .5), t0 = performance.now();
+  cancelAnimationFrame(anim);
+  const run = now => { const f = clamp((now - t0) / dur); scrollTo(0, mix(from, to, f < .5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f))); if (f < 1) anim = requestAnimationFrame(run); else moving = false; };
+  anim = requestAnimationFrame(run);
+}
+const free = () => innerHeight <= 520 || $("drawer").open;
+addEventListener("wheel", e => {
+  if (e.ctrlKey || free() || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  const now = performance.now(), gap = now - lastWheel, size = Math.abs(e.deltaY), was = lastSize; lastWheel = now; lastSize = size;
+  /* a trackpad keeps sending events after the fingers lift: wait for a pause before the next step */
+  /* momentum only fades, so a new step needs a pause or a clearly stronger push */
+  if (!moving && size > 3 && (gap > 200 || now - movedAt > 700 && size > was * 1.6 && size - was > 20)) move(Math.sign(e.deltaY));
+}, { passive: false });
+let touchY = null;
+addEventListener("touchstart", e => { touchY = e.touches.length === 1 && !free() ? e.touches[0].clientY : null; }, { passive: true });
+addEventListener("touchmove", e => { if (touchY !== null && e.cancelable) e.preventDefault(); }, { passive: false });
+addEventListener("touchend", e => { if (touchY === null) return; const d = touchY - e.changedTouches[0].clientY; touchY = null; if (!moving && Math.abs(d) > 36) move(Math.sign(d)); }, { passive: true });
+/* scrollbar drags and anything else that stops between two sections glide to the nearest one */
+function rest() {
+  clearTimeout(settle);
+  settle = setTimeout(() => {
+    if (moving || held || free() || document.activeElement.matches("input, textarea") || performance.now() - lastWheel < 200) return;
+    const y = scrollY, near = stops().reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
+    if (Math.abs(near - y) > 8) move(Math.sign(near - y));
+  }, 260);
+}
+addEventListener("scroll", rest, { passive: true });
+addEventListener("pointerdown", () => held = true); addEventListener("pointerup", () => { held = false; rest(); });
+addEventListener("keydown", e => {
+  if (free() || e.target.closest("input, button, summary, a, textarea") && e.key === " " || e.target.closest("input, textarea")) return;
+  const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+  if (dir) { e.preventDefault(); if (!moving) move(e.shiftKey && e.key === " " ? -1 : dir); }
+});
+
+/* ---------- 8 of 10 ---------- */
+$("wards").innerHTML = `<li><svg viewBox="0 0 40 64"><rect width="40" height="64" fill="currentColor"/><path d="M7 8h10v10H7zM23 8h10v10H23zM7 25h10v10H7zM23 25h10v10H23zM15 46h10v18H15z"/></svg></li>`.repeat(10);
+const count = n => { $("eight").style.setProperty("--n", n - 1); $$("li", $("wards")).forEach((l, i) => l.classList.toggle("on", i < n)); };
+if (still) count(8); else { let k = 0; count(1); new IntersectionObserver(([e]) => { clearInterval(k); if (!e.isIntersecting) return count(1); let n = 1; k = setInterval(() => { count(++n); if (n === 8) clearInterval(k); }, 300); }, { threshold: .4 }).observe($("trust")); }
+
+/* ---------- Form ---------- */
+const form = $("form");
+const phoneOK = v => { const d = v.replace(/[\s()-]/g, ""); return /^(\+?91|0)?[6-9]\d{9}$/.test(d); };
+const rules = {
+  name: v => v ? "" : "Enter your name",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Enter an email like you@company.com",
+  phone: v => phoneOK(v) ? "" : "Enter a 10-digit Indian mobile number"
+};
+function validate(k) {
+  const el = $(k), msg = rules[k](el.value.trim());
+  el.setAttribute("aria-invalid", !!msg); $(k + "-e").textContent = msg; $(k + "-e").hidden = !msg;
+  return !msg;
+}
+let started = false;
+Object.keys(rules).forEach(k => {
+  $(k).onblur = () => $(k).value && validate(k);
+  $(k).oninput = () => { if (!started) { started = true; track("demo_form_started"); } if ($(k).getAttribute("aria-invalid") === "true") validate(k); };
+});
+form.onsubmit = async e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).filter(k => !validate(k));
+  if (bad.length) return $(bad[0]).focus();
+  const status = $("status"), btn = form.querySelector("[type=submit]");
+  status.hidden = true;
+  if (!CONFIG.formEndpoint) {
+    status.textContent = "Preview only: the form works, but it is not connected yet, so nothing was sent.";
+    status.hidden = false; return;
+  }
+  const body = new FormData(form);
+  body.set("phone", "+91" + $("phone").value.replace(/\D/g, "").slice(-10));
+  body.set("segment", "healthcare");
+  body.set("page_version", "v2");
+  for (const [k, v] of params) if (/^utm_|^fbclid$/.test(k)) body.set(k, v);
+  btn.disabled = true; $("submitText").textContent = "Sending";
+  try {
+    const r = await fetch(CONFIG.formEndpoint, { method: "POST", body });
+    if (!r.ok) throw new Error(r.status);
+    track("demo_submitted");
+    form.hidden = true; $("done").hidden = false; $("done").focus();
+  } catch {
+    status.textContent = "Your request did not go through. Please try again, or call +91 96062 22779.";
+    status.hidden = false;
+  }
+  btn.disabled = false; $("submitText").textContent = "Book your free demo";
+};
+
+
+</script>
+</body>
+</html>
