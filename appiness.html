@@ -112,7 +112,8 @@ a[href^="tel:"]{white-space:nowrap}
 .seg s{display:block;height:4px;border-radius:4px;background:#0a4a6033;overflow:hidden}
 .seg i{display:block;height:100%;background:var(--navy);transform:scaleX(0);transform-origin:left}
 .seg.done i{transform:none}
-.seg.on i{animation:fill 4.2s linear forwards}
+.seg.on i{animation:fill 7s linear forwards}
+.seg[data-i="0"].on i{animation-duration:3s}
 .stage.off .seg i,.stage.held .seg i{animation-play-state:paused}
 @keyframes fill{to{transform:none}}
 .ctl .play{width:44px;display:grid;place-items:center;color:var(--navy)}
@@ -918,7 +919,7 @@ $("quick").oninput = () => { $("ask-e").hidden = true; };
   } else {
     const segs = CAPS.map((c, i) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "seg"; b.setAttribute("aria-label", `Part ${i + 1}: ${c}`); b.innerHTML = "<s><i></i></s>";
+      b.type = "button"; b.className = "seg"; b.dataset.i = i; b.setAttribute("aria-label", `Part ${i + 1}: ${c}`); b.innerHTML = "<s><i></i></s>";
       b.onclick = () => go(i); b.firstChild.firstChild.onanimationend = () => go((i + 1) % 4);
       $("ctl").append(b); return b;
     });
