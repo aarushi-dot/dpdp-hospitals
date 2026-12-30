@@ -735,6 +735,24 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   .j7-box{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:36px 40px}
   .j7-screen{grid-column:1;grid-row:2}.j7-side{grid-column:2;grid-row:2;align-self:center}
 }
+/* minimal: few words on the left, a large picture on the right */
+.j7-box{border:0;box-shadow:none;padding:20px 14px}
+.j7 header{order:-2}.j7-screen{order:-1}
+.j7-screen figure{background:none}
+.j7-bar i{height:2px}
+.j7-bar .j7-play{border:0;background:none}
+.j7-text{text-align:center}.j7 h3{font-size:21px;margin:0}
+.j7-side>.ask{margin:16px auto 0}
+@media (min-width:900px){
+  .j7-box{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:20px 32px;padding:40px 44px;border:0;box-shadow:none}
+  .j7-side{grid-column:1;grid-row:2}.j7-screen{grid-column:2;grid-row:2}
+  .j7-text{text-align:left}.j7 h3{font-size:32px;line-height:1.2}.j7-text p{font-size:17px}
+  .j7-side>.ask{margin:28px 0 0}
+  .j7-screen figure{height:min(480px,calc(100svh - 250px));min-height:400px}
+  .j7 .jn i{width:64px;height:64px}.j7 .jn{margin-top:-32px;transform-origin:50% 32px}.j7 .jn i svg{width:28px;height:28px}
+  .j7 .jn b{font-size:16px}.j7 .jn small{font-size:13.5px}
+  .j7 .jc{margin-top:-44px;transform-origin:50% 44px}.j7 .jc i{width:88px;height:88px}.j7 .jc i svg{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
@@ -787,7 +805,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
     <div class="j7-box">
       <header><h2 id="j7Title">What is DPDP?</h2><p>Let's understand it with Priya as an example.</p><div class="j7-bar"><button type="button" aria-label="Step 1: The visit"><i></i></button><button type="button" aria-label="Step 2: The check-up"><i></i></button><button type="button" aria-label="Step 3: The ask"><i></i></button><button type="button" aria-label="Step 4: The journey inside"><i></i></button><button type="button" aria-label="Step 5: The storage"><i></i></button><button type="button" aria-label="Step 6: The change of mind"><i></i></button><button type="button" aria-label="Step 7: The proof"><i></i></button><button type="button" class="j7-play" aria-label="Pause the story">❚❚</button></div></header>
       <div class="j7-side">
-        <div class="j7-text"><article><small>Step 1 of 7 · The visit</small><h3>Priya books a blood test on your website.</h3><p>Before she agrees to anything, trackers and a chat widget may already be collecting her details.</p><p class="j-why">Collecting before consent puts you on the wrong side of the law.</p></article><article><small>Step 2 of 7 · The check-up</small><h3>You find out where you really stand.</h3><p>We look at your notice, consent, forms and systems, and list what is missing.</p><p class="j-why">Most hospitals find their gaps only after a complaint.</p></article><article><small>Step 3 of 7 · The ask</small><h3>Priya is asked properly, one purpose at a time.</h3><p>Sharing her report needs her number. Sending health offers does not. She says yes to one and no to the other.</p><p class="j-why">One “I agree” for everything is not clear consent.</p></article><article><small>Step 4 of 7 · The journey inside</small><h3>Her details quietly move to six places.</h3><p>Records, lab, pharmacy, insurer, WhatsApp and backups all keep a copy.</p><p class="j-why">You cannot protect or erase data you cannot find.</p></article><article><small>Step 5 of 7 · The storage</small><h3>One old backup is left open to the internet.</h3><p>Nobody meant to. A folder shared for a quick fix is still public months later.</p><p class="j-why">Weak security safeguards can cost up to ₹250 crore.</p></article><article><small>Step 6 of 7 · The change of mind</small><h3>Three months later, Priya stops the offers.</h3><p>She taps withdraw. The messages have to stop everywhere, not just in one tool.</p><p class="j-why">Withdrawing should be as easy as agreeing.</p></article><article><small>Step 7 of 7 · The proof</small><h3>Your board asks: can we prove all of this?</h3><p>Every notice, choice, data map and safeguard sits in one record you can show.</p><p class="j-why">You need to show that notice was given and consent obtained.</p></article></div>
+        <div class="j7-text"><article><h3>Priya books a blood test.</h3><p>Trackers run before she says yes.</p></article><article><h3>We find your gaps.</h3><p>Before a complaint does.</p></article><article><h3>Ask one purpose at a time.</h3><p>One “I agree” is not consent.</p></article><article><h3>Her data sits in six places.</h3><p>You can't protect what you can't find.</p></article><article><h3>One backup is left public.</h3><p>Penalty: up to ₹250 crore.</p></article><article><h3>She says stop.</h3><p>It must stop everywhere.</p></article><article><h3>Can you prove it?</h3><p>One record shows it all.</p></article></div>
         <form class="ask" id="ask" novalidate>
         <label class="vh" for="quick">Work email</label>
         <input id="quick" type="email" inputmode="email" autocomplete="email" placeholder="Work email" aria-describedby="ask-e">
