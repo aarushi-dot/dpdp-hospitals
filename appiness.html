@@ -915,6 +915,29 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 @keyframes sOn{from{background:var(--accent)}}@keyframes sKnob{from{left:23px}}
 @media (min-width:900px){.sc .ln{min-height:44px;font-size:14.5px}}
 .sc .sw .cu{left:14px;top:106%}
+/* QA pass: balanced lines, fewer tall blocks on phones, nothing covered */
+h1,h2,h3,.lead,.leap p,.hero .sub,.note{text-wrap:balance}
+.sc-bd{justify-content:center}.sc .note{margin-top:6px}
+@media (min-width:700px){.hero .sub{max-width:none}}
+@media (min-width:700px) and (max-width:899px){
+  .hero .sub{font-size:16px}
+  #what h2,#how h2,.why h2{font-size:34px}
+  #what .wrap>h2,#what .wrap>.lead,#how h2,#how .lead,.why h2,.why .fine{text-align:center;margin-inline:auto}
+}
+@media (max-width:699px){
+  .chip{font-size:13px;min-height:48px}
+  .tiles{gap:10px;margin-top:24px}
+  .tiles a{grid-template-columns:56px 1fr;justify-items:start;align-content:center;column-gap:16px;padding:14px 18px;border-radius:18px;text-align:left}
+  .tiles img{grid-row:span 2;width:56px;height:56px;margin:0;align-self:center}
+  .tiles b{align-self:end}.tiles span{align-self:start}
+  .ways{padding:12px 0 16px}.ways .wrap{gap:0;text-align:left}
+  .ways .wrap>*{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ways .wrap>*:last-child{border-bottom:0}
+  .ways p{margin:0;font-size:15px}.ways .wrap>*>a{flex:none;min-width:84px;justify-content:center;text-align:center}
+}
+@media (min-width:900px){
+  .card-cd{width:216px;padding:12px;right:14px;bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -949,7 +972,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
       <div class="cta">
       <div class="chk">
         <h2>Scan your website in one quick step</h2>
-        <p>We check your notice, consent, trackers, withdrawal and grievance contact against the Act.</p>
+        <p>We check notice, consent, trackers, withdrawal and grievance contact.</p>
         <form class="ask" id="scan" novalidate>
           <label class="vh" for="scanUrl">Hospital website</label>
           <input id="scanUrl" inputmode="url" autocomplete="url" placeholder="yourhospital.in" aria-describedby="scanErr">
@@ -988,7 +1011,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 <section class="section" id="what">
   <div class="wrap">
     <h2>What DPDP means for your hospital</h2>
-    <p class="lead">DPDP stands for Digital Personal Data Protection. It is India's law for how hospitals, like other organisations, collect, use, store and delete personal data in digital form.</p>
+    <p class="lead">The Digital Personal Data Protection Act is India's law on how hospitals collect, use, store and delete digital personal data.</p>
     <div class="what">
       <div class="check">
         <h3>Where does patient data touch your hospital?</h3>
@@ -1003,11 +1026,11 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
         <h3>Why it matters</h3>
         <p>What can go wrong, and the most it can cost.</p>
         <div class="pens" id="pens">
-          <div class="pen"><button aria-expanded="true" aria-controls="p1"><span class="row"><span class="name">Personal data is not secured</span><span class="amt">₹250 crore</span></span><span class="bar"><i style="--w:100%"></i></span></button><p class="more" id="p1">You must take reasonable steps to prevent a breach, such as access controls, encryption, logs and backups.</p></div>
-          <div class="pen"><button aria-expanded="false" aria-controls="p2"><span class="row"><span class="name">A breach is not reported</span><span class="amt">₹200 crore</span></span><span class="bar"><i style="--w:80%"></i></span></button><p class="more" id="p2" hidden>You must tell the Data Protection Board and every person affected. You can only do that if your systems notice the breach.</p></div>
-          <div class="pen"><button aria-expanded="false" aria-controls="p3"><span class="row"><span class="name">Consent or user requests are mishandled</span><span class="amt">₹50 crore</span></span><span class="bar"><i style="--w:20%"></i></span></button><p class="more" id="p3" hidden>People can ask to see, correct or erase their data, and can withdraw consent. You need a working way to do each one.</p></div>
+          <div class="pen"><button aria-expanded="true" aria-controls="p1"><span class="row"><span class="name">Personal data is not secured</span><span class="amt">₹250 crore</span></span><span class="bar"><i style="--w:100%"></i></span></button><p class="more" id="p1">Prevent breaches with access controls, encryption, logs and backups.</p></div>
+          <div class="pen"><button aria-expanded="false" aria-controls="p2"><span class="row"><span class="name">A breach is not reported</span><span class="amt">₹200 crore</span></span><span class="bar"><i style="--w:80%"></i></span></button><p class="more" id="p2" hidden>Tell the Data Protection Board and every affected person.</p></div>
+          <div class="pen"><button aria-expanded="false" aria-controls="p3"><span class="row"><span class="name">Consent or user requests are mishandled</span><span class="amt">₹50 crore</span></span><span class="bar"><i style="--w:20%"></i></span></button><p class="more" id="p3" hidden>People can see, correct or erase data, and withdraw consent.</p></div>
         </div>
-        <p class="note">These are maximum penalties. The Data Protection Board decides the amount in each case.</p>
+        <p class="note">Maximum penalties. The Board decides each amount.</p>
       </div>
     </div>
   </div>
@@ -1028,14 +1051,14 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   <div class="wrap">
     <div>
       <h2>Your website is secure. But is it DPDP compliant?</h2>
-      <p class="lead">With our DPDP Readiness Assessment, discover:</p>
+      <p class="lead">Our readiness assessment shows:</p>
       <ol class="finds">
-        <li><i aria-hidden="true">1</i><div><b>Your current compliance readiness.</b><span>Where you stand today against the DPDP Act and Rules.</span></div></li>
-        <li><i aria-hidden="true">2</i><div><b>Identify gaps in patient data protection.</b><span>Weak spots across records, lab, pharmacy, apps and vendors.</span></div></li>
-        <li><i aria-hidden="true">3</i><div><b>Discover areas that need immediate attention.</b><span>What carries the most risk, so it gets fixed first.</span></div></li>
-        <li><i aria-hidden="true">4</i><div><b>Get a practical roadmap to improve compliance.</b><span>Clear steps and owners, planned around May 2027.</span></div></li>
+        <li><i aria-hidden="true">1</i><div><b>Your compliance readiness.</b><span>Where you stand against the DPDP Act.</span></div></li>
+        <li><i aria-hidden="true">2</i><div><b>Gaps in patient data protection.</b><span>Across records, lab, pharmacy, apps and vendors.</span></div></li>
+        <li><i aria-hidden="true">3</i><div><b>What needs attention now.</b><span>The biggest risks, fixed first.</span></div></li>
+        <li><i aria-hidden="true">4</i><div><b>A practical roadmap.</b><span>Clear steps and owners before May 2027.</span></div></li>
       </ol>
-      <p class="trustline">Your patients trust you with their data. Are you protecting that trust?</p>
+      <p class="trustline">Patients trust you with their data. Are you protecting it?</p>
       <svg class="cubes" viewBox="0 0 440 230" aria-hidden="true"><defs><linearGradient id="cTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient><linearGradient id="cLeft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ffff"/><stop offset="1" stop-color="#8fe6ee"/></linearGradient><linearGradient id="cRight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0f8"/><stop offset="1" stop-color="#3fa0e4"/></linearGradient></defs><path class="trace" d="M80 130V95L130 66H226"/><path class="pulse" style="--d:-0.0s" d="M80 130V95L130 66H226"/><path class="trace" d="M226 56H290L340 85V128"/><path class="pulse" style="--d:-0.8s" d="M226 56H290L340 85V128"/><path class="trace" d="M80 130 150 170H270L340 130"/><path class="pulse" style="--d:-1.6s" d="M80 130 150 170H270L340 130"/><path class="trace" d="M340 128H400L430 110"/><path class="pulse" style="--d:-2.4s" d="M340 128H400L430 110"/><path class="trace" d="M80 130H20L0 118"/><path class="pulse" style="--d:-3.2s" d="M80 130H20L0 118"/><circle class="node" cx="130" cy="66" r="3"/><circle class="node" cx="290" cy="56" r="3"/><circle class="node" cx="150" cy="170" r="3"/><circle class="node" cx="270" cy="170" r="3"/><circle class="node" cx="430" cy="110" r="3"/><circle class="node" cx="0" cy="118" r="3"/><g transform="translate(80 130) scale(1.35)"><path class="ring" style="--d:0.00s;--o:0.55" transform="scale(1.28)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:0.45s;--o:0.42" transform="scale(1.54)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:0.90s;--o:0.29" transform="scale(1.80)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><g class="box" style="--d:-0s"><path fill="url(#cTop)" d="M0-40 35-20 0 0-35-20Z"/><path fill="url(#cLeft)" d="M-35-20 0 0V40L-35 20Z"/><path fill="url(#cRight)" d="M35-20 0 0V40L35 20Z"/><path class="edge" d="M-35-20 0 0 35-20M0 0V40"/></g></g><g transform="translate(226 56) scale(0.65)"><path class="ring" style="--d:0.50s;--o:0.55" transform="scale(1.28)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:0.95s;--o:0.42" transform="scale(1.54)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:1.40s;--o:0.29" transform="scale(1.80)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><g class="box" style="--d:-2s"><path fill="url(#cTop)" d="M0-40 35-20 0 0-35-20Z"/><path fill="url(#cLeft)" d="M-35-20 0 0V40L-35 20Z"/><path fill="url(#cRight)" d="M35-20 0 0V40L35 20Z"/><path class="edge" d="M-35-20 0 0 35-20M0 0V40"/></g></g><g transform="translate(340 128) scale(1)"><path class="ring" style="--d:1.00s;--o:0.55" transform="scale(1.28)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:1.45s;--o:0.42" transform="scale(1.54)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><path class="ring" style="--d:1.90s;--o:0.29" transform="scale(1.80)" d="M0-40 35-20V20L0 40-35 20V-20Z"/><g class="box" style="--d:-4s"><path fill="url(#cTop)" d="M0-40 35-20 0 0-35-20Z"/><path fill="url(#cLeft)" d="M-35-20 0 0V40L-35 20Z"/><path fill="url(#cRight)" d="M35-20 0 0V40L35 20Z"/><path class="edge" d="M-35-20 0 0 35-20M0 0V40"/></g></g></svg>
     </div>
     <div class="form">
@@ -1049,7 +1072,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
         <div class="field"><label for="phone">Phone number</label><div class="tel"><span aria-hidden="true">+91</span><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="10-digit number" required aria-describedby="phone-e"></div><p class="err" id="phone-e" hidden></p></div>
         <button class="btn" type="submit"><span id="submitText">Book your free demo</span> <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></button>
         <p class="status" id="status" role="alert" hidden></p>
-        <p class="privacy">We use these details to contact you about your DPDP demo. Read our <a href="https://www.appinessworld.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
+        <p class="privacy">We use these details only for your demo. Read our <a href="https://www.appinessworld.com/privacy-policy/" target="_blank" rel="noopener">privacy policy</a>.</p>
       </form>
       <div class="done" id="done" tabindex="-1" hidden>
         <svg aria-hidden="true"><use href="#grin"/></svg>
@@ -1065,7 +1088,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   <div id="pin"><div class="pin-in">
     <div class="wrap" style="width:100%">
       <h2>How Appiness gets you ready</h2>
-      <p class="lead">We do not sell privacy and security as separate projects. A consent flow on top of an exposed database is not compliance.</p>
+      <p class="lead">Privacy and security, as one project.</p>
       
     </div>
     <div class="deck" id="deck">
@@ -1093,14 +1116,14 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
         <tr role="row"><th scope="row" role="rowheader">Proof</th><td role="cell" class="o"><span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M7 7l6 6M13 7l-6 6"/></svg>A policy binder</span></td><td role="cell" class="a"><span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.5l3 3 6-6.5"/></svg>An evidence pack for an auditor or the Board</span></td></tr>
       </tbody>
     </table>
-    <p class="fine">We are not a law firm. We work alongside your counsel and show them what your hospital systems really do.</p>
+    <p class="fine">We are not a law firm. We work alongside your counsel.</p>
   </div>
 </section>
 
 <section class="leap">
   <div class="wrap">
     <h2 id="endTitle">Ready to take a leap?</h2>
-    <p>Start with a short conversation about where your personal data lives and what you have in place today. We will tell you plainly how far you are from ready.</p>
+    <p>One short conversation, and we tell you plainly how far you are from ready.</p>
     <a class="solid" href="#demo" data-cta="closing">Click here to start now</a>
     <ul class="tiles"><li><a href="https://www.appinessworld.com/clients/" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/clients-blue-appiness.webp" alt="" loading="lazy" width="72" height="72"><b>Clients</b><span>catered with passion</span></a></li><li><a href="https://www.appinessworld.com/case-studies/" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/casestudies-blue-appiness.webp" alt="" loading="lazy" width="72" height="72"><b>Case Studies</b><span>we've done</span></a></li><li><a href="https://www.appinessworld.com/careers/" target="_blank" rel="noopener"><img src="https://www.appinessworld.com/assets/images/careers-blue-appiness.webp" alt="" loading="lazy" width="72" height="72"><b>Careers</b><span>join us</span></a></li></ul>
   </div>
@@ -1109,7 +1132,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 <section class="about">
   <div class="wrap">
     <h2>About Us</h2>
-    <p>We are a Bangalore-based digital solutions firm offering product development, UX design, and emerging technologies for businesses of all sizes, from startups to Fortune 500 companies. We don’t reinvent the wheel, we make it work better.</p>
+    <p>A Bangalore-based digital solutions firm for product development, UX design and emerging technologies, from startups to Fortune 500 companies.</p>
     <div class="photos" tabindex="0" aria-label="Photos of the team"><img src="https://www.appinessworld.com/assets/images/about-us-dec-3.webp" alt="The Appiness team at work" loading="lazy"><img src="https://www.appinessworld.com/assets/images/about-us-dec-2.webp" alt="The Appiness team at work" loading="lazy"><img src="https://www.appinessworld.com/assets/images/about-us-dec-1.webp" alt="The Appiness team at work" loading="lazy"></div>
   </div>
   <svg class="wave" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M0 0C250 10 430 90 700 90C930 90 1080 55 1200 25V91H0Z"/></svg>
@@ -1363,16 +1386,16 @@ for (const [boxId, numId] of [["trust2", "eight2"]]) {
 
 /* ---------- Does it apply to you? ---------- */
 const DATA = [
-  ["Medical data", "Diagnoses, histories and treatment notes are personal data. Limit who can open them."],
-  ["Patient registration", "The front desk must say what it collects and why, in plain words."],
-  ["Lab & scan reports", "Secure every copy, including the ones sent by email or WhatsApp."],
-  ["Pharmacy & prescriptions", "Prescriptions show a patient's condition, so protect them like medical records."],
-  ["Insurance & TPA claims", "Share only what the claim needs. You stay responsible for what the TPA does for you."],
-  ["WhatsApp & SMS updates", "Consent for appointment reminders is not consent for health offers."],
+  ["Medical data", "Diagnoses and treatment notes are personal data. Limit access."],
+  ["Patient registration", "Say what you collect and why, in plain words."],
+  ["Lab & scan reports", "Secure every copy, even on email or WhatsApp."],
+  ["Pharmacy & prescriptions", "Protect prescriptions like medical records."],
+  ["Insurance & TPA claims", "Share only what the claim needs. You stay responsible."],
+  ["WhatsApp & SMS updates", "Reminder consent is not consent for offers."],
   ["Website & app bookings", "Every booking form needs a clear notice."],
-  ["ID proofs & ABHA", "Keep them only as long as the purpose or another law requires, then erase them."],
-  ["Children's data", "You generally need verifiable consent from a parent first. Some healthcare uses are exempt."],
-  ["Vendor systems", "Your software, lab and cloud partners handle patient data for you. You remain responsible."]
+  ["ID proofs & ABHA", "Keep only as long as needed, then erase."],
+  ["Children's data", "Usually needs a parent's verified consent. Some healthcare uses are exempt."],
+  ["Vendor systems", "Vendors handle data for you. You remain responsible."]
 ];
 const picked = new Set();
 DATA.forEach(([label, tip]) => {
@@ -1411,15 +1434,15 @@ const row = (a, b, tag, c = "") => `<div class="r"><span>${a}${b ? `<small>${b}<
 const head = t => `<h4>${t}<small>Example</small></h4>`;
 const sw = (label, sub, on) => `<div class="r"><span>${label}<small>${sub}</small></span><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="${label}"></button></div>`;
 const STEPS = [
-  ["Discover", "We map the personal data you hold across apps, databases, backups and vendors.",
+  ["Discover", "We map your data across apps, databases, backups and vendors.",
     head("Your data map") + row("Website form", "Name, phone, email", "Collects") + row("SMS vendor", "Phone numbers", "Shared", "m") + row("Old backup", "Nobody knew of it", "Found", "b")],
-  ["Assess", "We test your web, mobile, API and cloud systems, then measure them against the Act and Rules.",
+  ["Assess", "We test web, mobile, API and cloud against the Act.",
     head("Gap assessment") + row("Encryption", "", "In place", "g") + row("Access control", "", "Partial", "m") + row("Consent notice", "", "Gap", "b")],
-  ["Prioritise", "You get a roadmap: what must close before May 2027, what can follow, and who owns it.",
+  ["Prioritise", "A roadmap: what closes first, by when, and who owns it.",
     head("Your roadmap") + row("Lock open database", "Owner: Cloud team", "First", "b") + row("Fix consent notice", "Owner: Product", "Before May", "m") + row("Update guides", "Owner: HR", "Can follow")],
-  ["Remediate", "We build consent flows, fix vulnerabilities and wire up logs. Then we retest everything.",
+  ["Remediate", "We build consent flows, fix gaps, add logs and retest.",
     head("Clear consent") + sw("Order updates", "About your delivery", true) + sw("Offers", "Discounts by SMS", false) + `<p class="out" id="consentOut" aria-live="polite">Try it: switching off is just as easy.</p>`],
-  ["Sustain", "We keep testing, and give you an evidence pack for an auditor or the Board.",
+  ["Sustain", "Ongoing testing and an evidence pack for audits.",
     head("Evidence pack") + row("Consent records", "", "Ready", "g") + row("Retest report", "", "Ready", "g") + row("Breach drill", "", "Scheduled", "m")]
 ];
 const track5 = $("track"), nav5 = $("nav5"), pin = $("pin");
@@ -1563,12 +1586,16 @@ $("scan").onsubmit = e => {
 
 /* floating countdown: shows after the first screen, steps aside at the form */
 let cardShut = false, formSeen = false;
-const card = () => $("cardCd").classList.toggle("off", cardShut || formSeen || scrollY < innerHeight * .5 || ($("journey").getBoundingClientRect().top < innerHeight * .6 && $("journey").getBoundingClientRect().bottom > innerHeight * .6));
+const covers = q => { const n = document.querySelector(q), r = n && n.getBoundingClientRect(); return !!r && r.top < innerHeight - 90 && r.bottom > innerHeight - 190; };
+const card = () => $("cardCd").classList.toggle("off", covers(".why table") || covers("footer") || cardShut || formSeen || scrollY < innerHeight * .5 || ($("journey").getBoundingClientRect().top < innerHeight * .6 && $("journey").getBoundingClientRect().bottom > innerHeight * .6));
 $("cardX").onclick = () => { cardShut = true; card(); };
 new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; card(); }, { threshold: .15 }).observe($("demo"));
 addEventListener("scroll", card, { passive: true }); card();
 const cardTick = () => { const s = Math.floor(Math.max(0, new Date(CONFIG.deadline) - Date.now()) / 1000); $("cardd").textContent = Math.floor(s / 86400); $("cardh").textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0"); $("cardm").textContent = String(Math.floor(s / 60) % 60).padStart(2, "0"); $("cards").textContent = String(s % 60).padStart(2, "0"); };
 setInterval(cardTick, 1000); cardTick();
+
+/* phones: keep the long footer menu folded */
+if (innerWidth < 900) document.querySelectorAll(".svc details[open]").forEach(d => d.open = false);
 </script>
 </body>
 </html>
