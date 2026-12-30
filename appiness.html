@@ -609,24 +609,48 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 @media (max-width:699px){.count b{font-size:20px;font-weight:700}}
 @media (min-width:960px){.count b{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* find your gaps */
-.gaps{max-width:1000px;margin:0 auto;padding:44px var(--pad) 12px;text-align:center}
-.gaps h2{font-size:clamp(24px,3vw,34px);font-weight:600;margin-bottom:24px}
-.gaps-grid{display:grid;gap:12px;text-align:left}
-.gaps article{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:16px}
-.gaps h3{font-size:18px;font-weight:700}
-.gaps article>p{color:var(--muted);font-size:15px}
-.gaps #scan{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
-.gaps input{flex:1 1 160px;min-width:0;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font:inherit;color:var(--text)}
-.gaps button,.gaps a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
-.gaps button{flex:1 0 auto;border:0;background:var(--navy);color:#fff}
-.gaps a{margin-top:auto;border:1px solid var(--navy);color:var(--navy)}
-.gaps-err{color:var(--bad);font-size:14px}
+/* hero: headline on two lines, website check and demo */
+.hero #headline{max-width:none;font-size:min(calc((100vw - 52px) / 16.8),34px);line-height:1.3;letter-spacing:-.035em}
+.hero #headline span{display:block;white-space:nowrap}
+/* hero actions: the demo button, then the website check as a highlighted card */
+.cta{display:grid;justify-items:center;gap:16px;max-width:640px;margin:22px auto 0}
+.cta .demo-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:0 40px;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;text-decoration:none;transition:background .25s}
+.cta .demo-cta:hover{background:var(--navy)}
+.cta .chk{width:100%;padding:22px 18px 18px;border:1px solid #bfe0ea;border-radius:40px 14px 40px 14px;background:#fff;text-align:center}
+.cta .chk small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.cta .chk h2{margin-top:4px;font-size:22px;font-weight:600;color:var(--navy)}
+.cta .chk>p{margin:6px auto 0;max-width:44ch;font-size:14px;line-height:1.55;color:var(--muted)}
+.cta .chk .ask{margin:16px 0 0;max-width:none;padding:4px;border:1px solid var(--line);box-shadow:none}
+.cta .chk .ask input{height:44px;padding:0 6px 0 18px;font-size:16px;color:var(--text);text-overflow:ellipsis}
+.cta .chk .ask button{height:44px;padding:0 18px;background:var(--accent);color:#fff;font-size:14px;font-weight:600}
+.cta .chk .ask button:hover{background:var(--navy)}
+.cta .chk .ask-e{color:var(--bad)}
+@media (min-width:900px){
+  .cta{margin-top:30px;max-width:560px}
+  .cta .chk{padding:24px 32px 22px}
+}
+/* work email + demo, inside the infographic: small, under Priya's text */
+.stage>.ask{justify-self:center;width:100%;max-width:340px;margin:14px 0 0;padding:4px;border:1px solid #bfe0ea;box-shadow:none}
+.stage>.ask input{height:38px;padding-left:16px;font-size:16px}
+.stage>.ask button{height:38px;padding:0 16px;font-size:13px;background:var(--accent)}.stage>.ask button:hover{background:var(--navy)}
+.stage>.ask-e{text-align:center;font-size:13px}
+@media (min-width:900px){
+  .stage{grid-template-rows:auto auto auto auto 1fr}
+  .stage>.ask{justify-self:start;margin-top:16px}.stage>.ask-e{text-align:left}
+  .stage .rule{min-height:5em}
+}
+/* highlighted website card, text on the left */
+.cta .chk{text-align:left;background:var(--navy);border-color:var(--navy);box-shadow:0 22px 46px -24px #0a2a4a99}
+.cta .chk h2{color:#fff;margin:0;font-size:clamp(20px,2.3vw,26px);font-weight:700}
+.cta .chk>p{margin:8px 0 0;max-width:none;color:#c7d2e0}
+.cta .chk .ask{border-color:#fff}
+.cta .chk .ask button{background:var(--cyan-light);color:var(--navy);font-weight:700}
+.cta .chk .ask button:hover{background:var(--sky)}
+.cta .chk .ask-e{color:#ffb4ad}
+@media (min-width:900px){.hero #headline{font-size:clamp(34px,3.7vw,54px)}}
 .chosen{margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--mist);font-size:14px;color:var(--text)}
 .card-cd{display:none}
 @media (min-width:900px){
-  .gaps{padding:72px 32px 16px}
-  .gaps-grid{grid-template-columns:1fr 1fr;gap:16px}
   .talk{display:none}
   .card-cd{display:block;position:fixed;right:20px;bottom:20px;z-index:40;width:264px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px #0b10241a;transition:opacity .3s,translate .3s}
   .card-cd.off{opacity:0;translate:0 16px;visibility:hidden;transition:opacity .3s,translate .3s,visibility 0s .3s}
@@ -636,6 +660,80 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   .cd-row b{display:block;font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
   .cd-row span{font-size:11px;color:var(--muted)}
   .card-cd a{display:grid;place-items:center;min-height:44px;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+}
+/* seven-step story */
+.hero{padding-bottom:26px}
+.j7-box{width:100%;max-width:1100px;display:grid;gap:12px}
+.j7 header h2{font-size:22px;font-weight:600}.j7 header p{font-size:14px;color:var(--muted)}
+.j7-bar{display:flex;gap:5px;margin-top:6px;align-items:center}
+.j7-bar button{flex:1;height:24px;padding:0;border:0;background:none;cursor:pointer}
+.j7-bar i{display:block;height:4px;border-radius:4px;background:#dbe8ed;transition:background .3s}.j7-bar .done i{background:var(--accent)}
+.j7-bar .cur i{position:relative;overflow:hidden}.j7-bar .cur i:after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:left;animation:j7play var(--t,6s) linear forwards}
+@keyframes j7play{from{transform:scaleX(0)}}
+.j7.paused .j7-bar .cur i:after{animation-play-state:paused}
+.j7-bar .j7-play{flex:none;width:30px;height:30px;margin-left:6px;border-radius:50%;border:1px solid #bfe0ea;color:var(--accent);font-size:11px;font-weight:700;background:#fff}
+.j7-text,.j7-screen{display:grid}
+.j7-text article,.j7-screen figure{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.j7-text article.on,.j7-screen figure.on{opacity:1;visibility:visible;transition:opacity .45s .1s}
+.j7 small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.j7 h3{margin-top:4px;font-size:19px;font-weight:600;line-height:1.3}
+.j7-text p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.j7-text .j-why{padding-left:10px;border-left:3px solid var(--sky);color:var(--navy);font-weight:600;font-size:13px}
+.j7-side>.ask{margin:12px 0 0;max-width:340px;padding:4px;border:1px solid #bfe0ea;box-shadow:none}
+.j7-side>.ask input{height:38px;padding-left:16px}.j7-side>.ask button{height:38px;padding:0 16px;font-size:13px;background:var(--accent)}
+.j7-side>.ask-e{font-size:13px}
+/* story pictures: round icons joined to Priya by thin lines */
+.j7-screen figure{position:relative;height:340px;margin:0;border-radius:18px;background:linear-gradient(#f3f9fb,#e9f5f8)}
+.j7 .jl{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.j7 .jl path{stroke:var(--accent);stroke-width:1.3;vector-effect:non-scaling-stroke;transform-origin:50px 46px;transform:scale(0);opacity:.8;transition:transform .5s}
+.j7 .on .jl path{transform:none;transition-delay:calc(.15s + var(--d) * .25s)}
+.j7 .jl path.bad{stroke:#c6362c}.j7 .jl path.no,.j7 .jl path.dim{stroke:#b9ccd4}
+.j7 .flow .jl path{stroke-dasharray:3 7;animation:j7travel .8s linear infinite}
+@keyframes j7travel{to{stroke-dashoffset:-10}}
+.j7 .jn{position:absolute;left:var(--x);top:var(--y);width:104px;margin:-23px 0 0 -52px;text-align:center;opacity:0;scale:.85;transform-origin:50% 23px;transition:opacity .4s,scale .4s}
+.j7 .on .jn{opacity:1;scale:1;transition-delay:calc(.35s + var(--d,0) * .25s)}
+.j7 .on .jn.dim{opacity:.45}
+.j7 .on .jc{transition-delay:0s}
+.j7 .jn i{position:relative;display:grid;place-items:center;width:46px;height:46px;margin:0 auto;border-radius:50%;background:#fff;border:1px solid var(--accent);color:var(--accent)}
+.j7 .jn i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.j7 .jn b{display:block;margin-top:6px;font-size:13px;font-weight:700;line-height:1.2}
+.j7 .jn small{display:block;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.35}
+.j7 .jn s{position:absolute;right:-3px;top:-3px;width:17px;height:17px;border-radius:50%;border:2px solid #fff;text-decoration:none;font:700 10px/13px inherit;font-size:10px;line-height:13px;color:#fff;background:#1f8a5b;scale:0;transition:scale .3s}
+.j7 .on .jn s{scale:1;transition-delay:calc(.75s + var(--d) * .25s)}
+.j7 .jn.bad i{background:#c6362c;border-color:#c6362c;color:#fff}.j7 .jn.bad b,.j7 .jn.bad small{color:#c6362c}.j7 .jn.bad s{background:#c6362c}
+.j7 .jn.warn s{background:#b7791f}.j7 .jn.no s{background:#8a9aa2}.j7 .jn.no i{border-color:#b9ccd4;color:#8a9aa2}
+.j7 .jc{width:120px;margin:-31px 0 0 -60px;transform-origin:50% 31px}
+.j7 .jc i{width:62px;height:62px;background:var(--navy);border-color:var(--navy);color:#fff}
+.j7 .jc i svg{width:28px;height:28px}
+@media (min-width:900px){
+  .j7-screen figure{height:420px}
+  .j7 .jn{width:140px;margin:-28px 0 0 -70px;transform-origin:50% 28px}.j7 .jn i{width:56px;height:56px}.j7 .jn i svg{width:25px;height:25px}
+  .j7 .jn b{font-size:15px;margin-top:8px}.j7 .jn small{font-size:13px}
+  .j7 .jc{margin:-38px 0 0 -70px;transform-origin:50% 38px}.j7 .jc i{width:76px;height:76px}.j7 .jc i svg{width:34px;height:34px}
+}
+@media (max-width:899px) and (max-height:700px){.j7-screen figure{height:300px}}
+@media (max-width:899px) and (max-height:700px){
+  .j7 header p,.j7-text article>p:not(.j-why){display:none}.j7-box{gap:8px}
+}
+@media (min-width:900px){
+  .j7-box{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;padding:40px 48px;border:1px solid #e3edf0;border-radius:28px;background:#fff;box-shadow:0 30px 60px -40px #0a4a6055}
+  .j7 header{grid-column:1/-1}.j7 header h2{font-size:32px}.j7 header p{font-size:16px}.j7-bar{margin-top:12px}
+  .j7 h3{font-size:28px;margin-top:8px}.j7-text p{font-size:16px;margin-top:12px}.j7-text .j-why{font-size:15px}
+  .j7-side>.ask{margin-top:22px}
+}
+@media (prefers-reduced-motion:reduce){.j7 *{transition:none!important;animation:none!important}.j7-bar .cur i{background:var(--accent)}.j7 .j7-play{display:none}}
+/* the story lives inside the hero banner: window on the left, words on the right */
+.hero{overflow:clip}
+#code{bottom:auto;height:min(100%,1100px);-webkit-mask-image:linear-gradient(#000 75%,#0000);mask-image:linear-gradient(#000 75%,#0000)}
+.j7{text-align:left;margin-top:22px}
+.j7-box{padding:18px 14px;border:1px solid #e3edf0;border-radius:24px;background:#fff;box-shadow:0 30px 60px -40px #0a4a6055}
+.j7-screen{order:0}
+.j7-text .j-why{margin-top:10px;padding:8px 12px;border:1px solid #f2c9c6;border-radius:10px;background:var(--bad-bg)}
+.j7-text .j-why:before{content:"Why it matters";display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--bad)}
+@media (min-width:900px){
+  .j7{margin-top:40px}
+  .j7-box{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);padding:36px 40px}
+  .j7-screen{grid-column:1;grid-row:2}.j7-side{grid-column:2;grid-row:2;align-self:center}
 }
 </style>
 </head>
@@ -666,46 +764,41 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   <canvas id="code" aria-hidden="true"></canvas>
   <div class="hero-in">
     <div class="t">
-      <h1 id="headline">Exposed patient data could cost you up to <b>₹250 crore</b></h1>
+      <h1 id="headline"><span>Exposed patient data could cost you</span> <span>up to <b>₹250 crore</b></span></h1>
       <p class="sub" id="sub">Are you aware of how many customer touchpoints expose your business to data privacy risks?</p>
-      <form class="ask" id="ask" novalidate>
-        <label class="vh" for="quick">Work email</label>
-        <input id="quick" type="email" inputmode="email" autocomplete="email" placeholder="Work email" aria-describedby="ask-e">
-        <button type="submit">Book a demo</button>
-      </form>
-      <p class="ask-e" id="ask-e" role="alert" hidden>Enter an email like you@company.com</p>
+      <div class="cta">
+      <div class="chk">
+        <h2>Scan your website in one quick step</h2>
+        <p>We check your notice, consent, trackers, withdrawal and grievance contact against the Act.</p>
+        <form class="ask" id="scan" novalidate>
+          <label class="vh" for="scanUrl">Hospital website</label>
+          <input id="scanUrl" inputmode="url" autocomplete="url" placeholder="yourhospital.in" aria-describedby="scanErr">
+          <button type="submit">Request check</button>
+        </form>
+        <p class="ask-e" id="scanErr" role="alert" hidden>Enter your website, for example yourhospital.in</p>
+      </div>
+      </div>
       <div class="vh" role="timer" id="spoken"></div>
       <p class="count"><span class="n" aria-hidden="true"><span><b data-t="d">--</b>d</span><span><b data-t="h">--</b>h</span><span><b data-t="m">--</b>m</span><span><b data-t="s">--</b>s</span></span><span id="clockTitle">until DPDP duties apply, 13 May 2027</span></p>
     </div>
-    <div class="stage" id="stage" data-s="1" role="group" aria-label="What is DPDP, shown with one hospital patient">
-      <div class="intro"><h2>What is DPDP?</h2><p>Let's understand it with Priya as an example.</p></div>
-      <p class="cap" id="cap">Priya shares her details</p>
-      <p class="rule" id="rule"><span>Priya books a blood test and gives her name, phone number and health history. Tell her what you collect, and why, in plain words.</span></p>
-      <div class="hub" aria-hidden="true">
-        <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="" d="M50 48L17 14"/><path class="weak" d="M50 48L83 14"/><path class="" d="M50 48L12 48"/><path class="" d="M50 48L88 48"/><path class="" d="M50 48L17 82"/><path class="" d="M50 48L83 82"/></svg>
-        <ul><li class="" style="--x:17%;--y:14%;--i:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s></s></i><b>Records</b><small><span class="a">Health history</span><span class="x">Health history</span><span class="z">Access limited</span></small></li><li class="weak" style="--x:83%;--y:14%;--i:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.5 9.5A1.7 1.7 0 0 0 7 21h10a1.7 1.7 0 0 0 1.5-2.5L13 9V3M8 15h8"/></svg><s></s></i><b>Lab</b><small><span class="a">Test reports</span><span class="x">Report leaked</span><span class="z">Reports secured</span></small></li><li class="" style="--x:12%;--y:48%;--i:2"><i><svg viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"/></svg><s></s></i><b>Pharmacy</b><small><span class="a">Prescriptions</span><span class="x">Prescriptions</span><span class="z">Protected</span></small></li><li class="" style="--x:88%;--y:48%;--i:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg><s></s></i><b>Insurance</b><small><span class="a">Claim details</span><span class="x">Claim details</span><span class="z">Shared safely</span></small></li><li class="" style="--x:17%;--y:82%;--i:4"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s></s></i><b>WhatsApp</b><small><span class="a">Phone, reports</span><span class="x">Phone, reports</span><span class="z">Consent kept</span></small></li><li class="" style="--x:83%;--y:82%;--i:5"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg><s></s></i><b>Backups</b><small><span class="a">Full copy</span><span class="x">Full copy</span><span class="z">Encrypted</span></small></li></ul>
-        <div class="me"><i><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1-7 14-7 15 0"/></svg></i><b>Priya</b></div>
+    <!-- How DPDP plays out for one patient: seven steps driven by scroll -->
+<div class="j7" id="journey" role="region" aria-labelledby="j7Title">
+  <div class="j7-pin">
+    <div class="j7-box">
+      <header><h2 id="j7Title">What is DPDP?</h2><p>Let's understand it with Priya as an example.</p><div class="j7-bar"><button type="button" aria-label="Step 1: The visit"><i></i></button><button type="button" aria-label="Step 2: The check-up"><i></i></button><button type="button" aria-label="Step 3: The ask"><i></i></button><button type="button" aria-label="Step 4: The journey inside"><i></i></button><button type="button" aria-label="Step 5: The storage"><i></i></button><button type="button" aria-label="Step 6: The change of mind"><i></i></button><button type="button" aria-label="Step 7: The proof"><i></i></button><button type="button" class="j7-play" aria-label="Pause the story">❚❚</button></div></header>
+      <div class="j7-side">
+        <div class="j7-text"><article><small>Step 1 of 7 · The visit</small><h3>Priya books a blood test on your website.</h3><p>Before she agrees to anything, trackers and a chat widget may already be collecting her details.</p><p class="j-why">Collecting before consent puts you on the wrong side of the law.</p></article><article><small>Step 2 of 7 · The check-up</small><h3>You find out where you really stand.</h3><p>We look at your notice, consent, forms and systems, and list what is missing.</p><p class="j-why">Most hospitals find their gaps only after a complaint.</p></article><article><small>Step 3 of 7 · The ask</small><h3>Priya is asked properly, one purpose at a time.</h3><p>Sharing her report needs her number. Sending health offers does not. She says yes to one and no to the other.</p><p class="j-why">One “I agree” for everything is not clear consent.</p></article><article><small>Step 4 of 7 · The journey inside</small><h3>Her details quietly move to six places.</h3><p>Records, lab, pharmacy, insurer, WhatsApp and backups all keep a copy.</p><p class="j-why">You cannot protect or erase data you cannot find.</p></article><article><small>Step 5 of 7 · The storage</small><h3>One old backup is left open to the internet.</h3><p>Nobody meant to. A folder shared for a quick fix is still public months later.</p><p class="j-why">Weak security safeguards can cost up to ₹250 crore.</p></article><article><small>Step 6 of 7 · The change of mind</small><h3>Three months later, Priya stops the offers.</h3><p>She taps withdraw. The messages have to stop everywhere, not just in one tool.</p><p class="j-why">Withdrawing should be as easy as agreeing.</p></article><article><small>Step 7 of 7 · The proof</small><h3>Your board asks: can we prove all of this?</h3><p>Every notice, choice, data map and safeguard sits in one record you can show.</p><p class="j-why">You need to show that notice was given and consent obtained.</p></article></div>
+        <form class="ask" id="ask" novalidate>
+        <label class="vh" for="quick">Work email</label>
+        <input id="quick" type="email" inputmode="email" autocomplete="email" placeholder="Work email" aria-describedby="ask-e">
+        <button type="submit">Book a demo <span aria-hidden="true">&rarr;</span></button>
+      </form>
+      <p class="ask-e" id="ask-e" role="alert" hidden>Enter an email like you@company.com</p>
       </div>
-      <div class="ctl" id="ctl"><button type="button" class="play" id="play" aria-label="Pause"><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button></div>
+      <div class="j7-screen" aria-hidden="true"><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="" d="M50 46L17 19"/><path style="--d:1" class="bad" d="M50 46L83 19"/><path style="--d:2" class="bad" d="M50 46L17 72"/><path style="--d:3" class="bad" d="M50 46L83 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn " style="--x:17%;--y:19%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M12 13v5M9.500 15.500h5"/></svg></i><b>Booking</b><small>Blood test</small></div><div class="jn bad" style="--x:83%;--y:19%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01"/></svg><s>!</s></i><b>Ad pixel</b><small>Before consent</small></div><div class="jn bad" style="--x:17%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg><s>!</s></i><b>Analytics</b><small>Before consent</small></div><div class="jn bad" style="--x:83%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s>!</s></i><b>Chat widget</b><small>Before consent</small></div></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="ok" d="M50 46L17 19"/><path style="--d:1" class="bad" d="M50 46L83 19"/><path style="--d:2" class="bad" d="M50 46L17 72"/><path style="--d:3" class="warn" d="M50 46L83 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M5 21V4h14v17M3 21h18M12 7v6M9 10h6M10 21v-4h4v4"/></svg></i><b>Your hospital</b></div><div class="jn ok" style="--x:17%;--y:19%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s>✓</s></i><b>Privacy notice</b><small>Found</small></div><div class="jn bad" style="--x:83%;--y:19%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 12l2.500 2.500 4.500-5"/></svg><s>!</s></i><b>Consent</b><small>Missing</small></div><div class="jn bad" style="--x:17%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg><s>!</s></i><b>Withdrawal</b><small>Missing</small></div><div class="jn warn" style="--x:83%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M6 3h4l1.500 5-2.500 2a12 12 0 0 0 5 5l2-2.500 5 1.500v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><s>!</s></i><b>Grievance</b><small>Unclear</small></div></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="ok" d="M50 46L15 46"/><path style="--d:1" class="no" d="M50 46L83 19"/><path style="--d:2" class="no" d="M50 46L83 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn ok" style="--x:15%;--y:46%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 5 12 2.500-6h4"/></svg><s>✓</s></i><b>Treatment</b><small>She says yes</small></div><div class="jn no" style="--x:83%;--y:19%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01"/></svg><s>✕</s></i><b>Health offers</b><small>She says no</small></div><div class="jn no" style="--x:83%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg><s>✕</s></i><b>Research</b><small>She says no</small></div></figure><figure class="flow"><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="" d="M50 46L17 14"/><path style="--d:1" class="" d="M50 46L83 14"/><path style="--d:2" class="" d="M50 46L12 46"/><path style="--d:3" class="" d="M50 46L88 46"/><path style="--d:4" class="" d="M50 46L17 78"/><path style="--d:5" class="" d="M50 46L83 78"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn " style="--x:17%;--y:14%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Records</b><small>Health history</small></div><div class="jn " style="--x:83%;--y:14%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg></i><b>Lab</b><small>Test reports</small></div><div class="jn " style="--x:12%;--y:46%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7"/></svg></i><b>Pharmacy</b><small>Prescriptions</small></div><div class="jn " style="--x:88%;--y:46%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg></i><b>Insurance</b><small>Claim details</small></div><div class="jn " style="--x:17%;--y:78%;--d:4"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><b>WhatsApp</b><small>Phone, reports</small></div><div class="jn " style="--x:83%;--y:78%;--d:5"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg></i><b>Backups</b><small>Full copy</small></div></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="dim" d="M50 46L17 14"/><path style="--d:1" class="dim" d="M50 46L83 14"/><path style="--d:2" class="dim" d="M50 46L12 46"/><path style="--d:3" class="dim" d="M50 46L88 46"/><path style="--d:4" class="dim" d="M50 46L17 78"/><path style="--d:5" class="bad" d="M50 46L83 78"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn dim" style="--x:17%;--y:14%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Records</b><small>Private</small></div><div class="jn dim" style="--x:83%;--y:14%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg></i><b>Lab</b><small>Private</small></div><div class="jn dim" style="--x:12%;--y:46%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7"/></svg></i><b>Pharmacy</b><small>Private</small></div><div class="jn dim" style="--x:88%;--y:46%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg></i><b>Insurance</b><small>Private</small></div><div class="jn dim" style="--x:17%;--y:78%;--d:4"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i><b>WhatsApp</b><small>Private</small></div><div class="jn bad" style="--x:83%;--y:78%;--d:5"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg><s>!</s></i><b>Backups</b><small>Left public</small></div></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="ok" d="M50 46L17 19"/><path style="--d:1" class="ok" d="M50 46L83 19"/><path style="--d:2" class="ok" d="M50 46L17 72"/><path style="--d:3" class="" d="M50 46L83 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn ok" style="--x:17%;--y:19%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s>✓</s></i><b>WhatsApp</b><small>Offers stopped</small></div><div class="jn ok" style="--x:83%;--y:19%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></svg><s>✓</s></i><b>SMS</b><small>Offers stopped</small></div><div class="jn ok" style="--x:17%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><s>✓</s></i><b>Email</b><small>Offers stopped</small></div><div class="jn " style="--x:83%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 5 12 2.500-6h4"/></svg></i><b>Treatment</b><small>Still continues</small></div></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="ok" d="M50 46L17 14"/><path style="--d:1" class="ok" d="M50 46L83 14"/><path style="--d:2" class="ok" d="M50 46L12 46"/><path style="--d:3" class="ok" d="M50 46L88 46"/><path style="--d:4" class="ok" d="M50 46L17 78"/><path style="--d:5" class="ok" d="M50 46L83 78"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn ok" style="--x:17%;--y:14%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s>✓</s></i><b>Records</b><small>Access limited</small></div><div class="jn ok" style="--x:83%;--y:14%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg><s>✓</s></i><b>Lab</b><small>Reports secured</small></div><div class="jn ok" style="--x:12%;--y:46%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7"/></svg><s>✓</s></i><b>Pharmacy</b><small>Protected</small></div><div class="jn ok" style="--x:88%;--y:46%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg><s>✓</s></i><b>Insurance</b><small>Shared safely</small></div><div class="jn ok" style="--x:17%;--y:78%;--d:4"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s>✓</s></i><b>WhatsApp</b><small>Consent kept</small></div><div class="jn ok" style="--x:83%;--y:78%;--d:5"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg><s>✓</s></i><b>Backups</b><small>Encrypted</small></div></figure></div>
     </div>
   </div>
-</section>
-
-<!-- Two ways to start, both lead to the demo form -->
-<section class="gaps" id="gaps" aria-labelledby="gapsTitle">
-  <h2 id="gapsTitle">Find your gaps before the Board does.</h2>
-  <div class="gaps-grid">
-    <article>
-      <h3>Check our website</h3>
-      <p>Notice, consent and trackers, checked against the Act.</p>
-      <form id="scan" novalidate><label class="vh" for="scanUrl">Hospital website</label><input id="scanUrl" inputmode="url" autocomplete="url" placeholder="yourhospital.in" aria-describedby="scanErr"><button type="submit">Request a check</button></form>
-      <p class="gaps-err" id="scanErr" role="alert" hidden>Enter your website, for example yourhospital.in</p>
-    </article>
-    <article>
-      <h3>Assess our hospital</h3>
-      <p>Where patient data goes, your gaps and what to fix first.</p>
-      <a href="#demo" id="assess" data-cta="assessment">Request a gap assessment</a>
-    </article>
+</div>
   </div>
 </section>
 
@@ -882,7 +975,6 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 const CONFIG = {
   formEndpoint: "",   // URL that receives the lead as a form POST. While empty, nothing is sent.
   newsletterEndpoint: "", // URL for newsletter sign-ups. While empty, nothing is sent.
-  heroVideo: "",      // Path to an .mp4 to show in the hero instead of the animated story.
   deadline: "2027-05-13T00:00:00+05:30"
 };
 /* utm_* and fbclid values are passed along with the lead. */
@@ -953,39 +1045,51 @@ function fit(cv) {
 }
 
 /* ---------- Hero email: carries over to the full form ---------- */
+
+$("scanUrl").oninput = () => { $("scanErr").hidden = true; };
 $("ask").onsubmit = e => {
   e.preventDefault();
   const v = $("quick").value.trim(), ok = !rules.email(v);
   $("ask-e").hidden = ok || !v; $("quick").setAttribute("aria-invalid", !ok && !!v);
   if (v && !ok) return $("quick").focus();
   if (v) { $("email").value = v; validate("email"); }
-  track("demo_cta_click", { place: "hero", with_email: !!v });
+  track("demo_cta_click", { place: "infographic", with_email: !!v });
   $("demo").scrollIntoView();
   $("name").focus({ preventScroll: true });
 };
 $("quick").oninput = () => { $("ask-e").hidden = true; };
 
-/* ---------- Hero story ---------- */
+/* ---------- Seven-step story, plays by itself like a video ---------- */
 {
-  const stage = $("stage"), CAPS = ["Priya shares her details", "They travel to six places", "One weak spot exposes her", "Protect every touchpoint"], RULES = ["Priya books a blood test and gives her name, phone number and health history. Tell her what you collect, and why, in plain words.", "Her details move to records, lab, pharmacy, insurer, WhatsApp and backups. Your hospital is responsible for every one, vendors included.", "Say her lab report leaks. Health data is deeply private: patients lose trust, and a breach can cost up to ₹250 crore.", "Know where patient data goes, limit who can see it, secure every copy, report any breach and keep proof."];
-  if (CONFIG.heroVideo) {
-    stage.innerHTML = `<video src="${CONFIG.heroVideo}" autoplay muted loop playsinline controls></video>`;
-  } else {
-    const segs = CAPS.map((c, i) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "seg"; b.dataset.i = i; b.setAttribute("aria-label", `Part ${i + 1}: ${c}`); b.innerHTML = "<s><i></i></s>";
-      b.onclick = () => go(i); b.firstChild.firstChild.onanimationend = () => go((i + 1) % 4);
-      $("ctl").append(b); return b;
-    });
-    const go = n => {
-      stage.dataset.s = n + 1; $("cap").textContent = CAPS[n]; $("rule").lastElementChild.textContent = RULES[n];
-      segs.forEach((b, i) => { b.classList.toggle("done", i < n || (still && i === n)); b.classList.toggle("on", i === n); });
-    };
-    $("play").onclick = () => $("play").setAttribute("aria-label", stage.classList.toggle("held") ? "Play" : "Pause");
-    new IntersectionObserver(([e]) => stage.classList.toggle("off", !e.isIntersecting), { threshold: .3 }).observe(stage);
-    if (still) $("play").hidden = true;
-    go(still ? 3 : 0);
-  }
+  const box = $("journey"), play = box.querySelector(".j7-play");
+  const bars = [...box.querySelectorAll(".j7-bar button:not(.j7-play)")];
+  const texts = box.querySelectorAll(".j7-text article"), screens = box.querySelectorAll(".j7-screen figure");
+  let now = 0, stopped = false, seen = false, typing = false;
+  const hold = () => box.classList.toggle("paused", stopped || !seen || typing);
+  const go = n => {
+    now = n;
+    texts.forEach((a, i) => a.classList.toggle("on", i === n));
+    screens.forEach((f, i) => f.classList.toggle("on", i === n));
+    bars.forEach((b, i) => { b.classList.remove("cur"); b.classList.toggle("done", i < n); b.toggleAttribute("aria-current", i === n); });
+    void box.offsetWidth;                       // restart the progress fill
+    bars[n].style.setProperty("--t", n ? "6s" : "4.5s");
+    bars[n].classList.add("cur");
+    hold();
+  };
+  const setStopped = v => {
+    stopped = v;
+    play.textContent = v ? "▶" : "❚❚";
+    play.setAttribute("aria-label", v ? "Play the story" : "Pause the story");
+    hold();
+  };
+  play.onclick = () => setStopped(!stopped);
+  box.querySelector(".j7-screen").onclick = () => setStopped(!stopped);
+  bars.forEach((b, i) => b.onclick = () => go(i));
+  box.addEventListener("animationend", e => { if (e.animationName === "j7play") go((now + 1) % 7); });
+  box.addEventListener("focusin", e => { typing = e.target.tagName === "INPUT"; hold(); });
+  box.addEventListener("focusout", () => { typing = false; hold(); });
+  new IntersectionObserver(es => { seen = es[0].isIntersecting; hold(); }, { threshold: .35 }).observe(box.querySelector(".j7-box"));
+  go(0);
 }
 
 /* ---------- Page colour follows the section in the middle of the screen ---------- */
@@ -1258,7 +1362,7 @@ const io = new IntersectionObserver(es => {
   es.forEach(x => seen.set(x.target, x.isIntersecting));
   $("dock").classList.toggle("on", ![...seen.values()].some(Boolean));
 });
-[$("ask"), $("demo")].forEach(n => io.observe(n));
+[$("scan"), $("ask"), $("demo")].forEach(n => io.observe(n));
 
 /* ---------- Two ways to start: remember the choice and take it to the form ---------- */
 const choose = (interest, site) => {
@@ -1273,11 +1377,10 @@ $("scan").onsubmit = e => {
   choose("Website check", v); track("demo_cta_click", { place: "website-check" });
   $("demo").scrollIntoView({ behavior: "smooth" });
 };
-$("assess").addEventListener("click", () => choose("Gap assessment", ""));
 
 /* floating countdown: shows after the first screen, steps aside at the form */
 let cardShut = false, formSeen = false;
-const card = () => $("cardCd").classList.toggle("off", cardShut || formSeen || scrollY < innerHeight * .5);
+const card = () => $("cardCd").classList.toggle("off", cardShut || formSeen || scrollY < innerHeight * .5 || ($("journey").getBoundingClientRect().top < innerHeight * .6 && $("journey").getBoundingClientRect().bottom > innerHeight * .6));
 $("cardX").onclick = () => { cardShut = true; card(); };
 new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; card(); }, { threshold: .15 }).observe($("demo"));
 addEventListener("scroll", card, { passive: true }); card();

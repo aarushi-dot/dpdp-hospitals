@@ -266,6 +266,75 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
   .say .track{font-size:clamp(12px,1vw,15px)}
 }
 @media (prefers-reduced-motion:reduce){.cue:after{animation:none}.eight>div,*{transition:none!important}}
+/* one light per scene, one thread between the copies */
+.mood{position:absolute;inset:0;mix-blend-mode:soft-light;pointer-events:none}
+.threads{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+#threads{filter:drop-shadow(0 0 7px #1a062c)}
+#threads path{stroke-width:8}
+#threads path.flow{stroke-width:12}
+.threads path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:1 1}
+.threads path.flow{stroke:#fff;stroke-width:9;stroke-dasharray:.02 .98;animation:flow1 2.4s linear infinite}
+@keyframes flow1{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.say .go{margin-top:26px;pointer-events:auto}
+.chapters{position:absolute;z-index:7;right:22px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0}
+.chapters button{display:flex;align-items:center;gap:10px;height:30px;padding:0 4px;border:0;background:none;color:#fff;font:700 12px var(--sans);cursor:pointer}
+.chapters button:after{content:"";width:8px;height:8px;border-radius:8px;background:#ffffff80;transition:height .25s,background .25s}
+.chapters button.on:after{height:26px;background:var(--lamp)}
+.chapters span{opacity:0;transition:opacity .2s;text-shadow:0 1px 6px #11031d}
+.chapters button:hover span,.chapters button:focus-visible span{opacity:1}
+@media (max-width:899px){.chapters{right:20px;left:20px;top:70px;translate:none;flex-direction:row;gap:5px}.chapters button{flex:1;height:14px;padding:0}.chapters button:after{width:100%;height:3px}.chapters button.on:after{height:3px}.chapters span{display:none}.say .go{margin-top:14px;min-height:46px}}
+@media (prefers-reduced-motion:reduce){.threads path.flow{display:none}}
+@media (max-width:899px){#story .say{text-shadow:0 1px 14px #170a2ccc}#story .say .go{text-shadow:none}}
+.desk{z-index:1;background:none!important}#sky{z-index:0}
+.deskbg{position:absolute;inset:0;background:radial-gradient(100% 100% at 66% 42%,#a983cf,#8259ae 50%,#5d3a89)}
+
+/* demo, minimal: a headline, four short lines and a quiet form */
+main>.demo{background:#3b1f62}
+.demo .wrap{align-items:center}
+.demo h2{font-weight:600}
+.demo .lead,.demo .trustline,.demo .finds span{display:none}
+.demo .finds{margin-top:36px}
+.demo .finds li{display:flex;align-items:center;gap:14px;padding:9px 0;border:0}
+.demo .finds li:before{content:"";width:6px;height:6px;border-radius:6px;background:var(--lamp);flex:none}
+.demo .finds b{font-weight:500;font-size:17px;color:#e9e0f5}
+.demo .form{border-radius:16px;box-shadow:none}
+.demo .form h3{font-size:24px;font-weight:600}
+.demo .field label{font-weight:500;font-size:14px}
+.demo .field input,.demo .tel span{border-color:#ddd3e8;border-radius:8px}
+.demo .tel span{border-radius:8px 0 0 8px}.demo .tel input{border-radius:0 8px 8px 0}
+.demo .form .btn{border-radius:8px}
+@media (max-width:899px){
+  main>section.demo:not(.film){justify-content:center;padding:76px 0 24px}
+  .demo .wrap{gap:0}.demo h2{font-size:clamp(23px,6.6vw,32px);text-align:center}
+  .demo .form{order:1;margin-top:18px;padding:18px}.demo .form h3{font-size:20px}
+  .demo .finds{order:3;margin-top:16px;display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:2px 22px}
+  .demo .finds li{gap:8px;padding:4px 0}.demo .finds b{font-size:13px}.demo .finds b u{display:none}.demo .finds b:after{content:attr(data-short)}
+}
+.sun{position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;background:linear-gradient(112deg,#fff0 34%,#fff3dc99 46%,#fff0 55%,#fff0 62%,#fff3dc66 70%,#fff0 80%);animation:sun 11s ease-in-out infinite alternate}
+@keyframes sun{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+@media (prefers-reduced-motion:reduce){.sun{animation:none}}
+/* minimal backdrop: one calm wash, no window light, slats or scene tints */
+.deskbg{background:linear-gradient(180deg,#8a66b8,#5d3f86)!important}
+#slats,#mood,#sun{display:none!important}
+/* solid objects: thickness, a tilt towards the centre and one light from above */
+.copy>.sheet{box-shadow:inset 0 1px 0 #fff,-1px 1px 0 #b9adc8,-2px 2px 0 #f1ecf6,-3px 3px 0 #b9adc8,-4px 4px 0 #f1ecf6,-5px 5px 0 #b9adc8,-6px 6px 0 #f1ecf6,-7px 7px 0 #b9adc8,-8px 8px 0 #f1ecf6,-9px 9px 0 #b9adc8,-10px 10px 0 #f1ecf6,-24px 40px 40px #12032559;border-radius:3px}
+.copy>.dev{box-shadow:inset 0 0 0 2px #7b618f,inset 0 2px 0 #cdb8e0,-1px 1px 0 #2c1840,-2px 2px 0 #3b2453,-3px 3px 0 #2c1840,-4px 4px 0 #3b2453,-5px 5px 0 #2c1840,-6px 6px 0 #3b2453,-7px 7px 0 #2c1840,-8px 8px 0 #3b2453,-9px 9px 0 #2c1840,-10px 10px 0 #3b2453,-11px 11px 0 #2c1840,-12px 12px 0 #3b2453,-13px 13px 0 #2c1840,-14px 14px 0 #3b2453,-28px 44px 40px #12032559}
+.copy>.sheet,.copy>.dev{transform:perspective(900px) rotateX(14deg) rotateY(17deg)}
+.copy[data-o=c3]>.dev{box-shadow:1px 1px 0 #2c1840,2px 2px 0 #3b2453,3px 3px 0 #2c1840,4px 4px 0 #3b2453,5px 5px 0 #2c1840,6px 6px 0 #3b2453,7px 7px 0 #2c1840,8px 8px 0 #3b2453,9px 9px 0 #2c1840,10px 10px 0 #3b2453,11px 11px 0 #2c1840,12px 12px 0 #3b2453,13px 13px 0 #2c1840,14px 14px 0 #3b2453,28px 44px 40px #12032559;transform:perspective(900px) rotateX(14deg) rotateY(-17deg)}
+.copy[data-o=c4]>.dev{box-shadow:inset 0 2px 0 #a78bc0,1px 1px 0 #2c1840,2px 2px 0 #3b2453,3px 3px 0 #2c1840,4px 4px 0 #3b2453,5px 5px 0 #2c1840,6px 6px 0 #3b2453,7px 7px 0 #2c1840,8px 8px 0 #3b2453,9px 9px 0 #2c1840,10px 10px 0 #3b2453,11px 11px 0 #2c1840,12px 12px 0 #3b2453,13px 13px 0 #2c1840,14px 14px 0 #3b2453,15px 15px 0 #2c1840,16px 16px 0 #3b2453,17px 17px 0 #2c1840,18px 18px 0 #3b2453,19px 19px 0 #2c1840,20px 20px 0 #3b2453,21px 21px 0 #2c1840,22px 22px 0 #3b2453,23px 23px 0 #2c1840,24px 24px 0 #3b2453,38px 54px 40px #12032559;transform:perspective(900px) rotateX(20deg) rotateY(-19deg)}
+.copy>.sheet:after,.copy>.dev:after,.report:after,.idc:after,.cover .front>i.gloss{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(128deg,#ffffff80,#fff0 34%,#fff0 62%,#2a0d4533)}
+.copy>.dev:after{background:linear-gradient(118deg,#ffffff4d,#fff0 30%,#fff0 55%,#ffffff26 68%,#fff0 80%)}
+.report{--ex:1px 1px 0 #b9adc8,2px 2px 0 #f1ecf6,3px 3px 0 #b9adc8,4px 4px 0 #f1ecf6,5px 5px 0 #b9adc8,6px 6px 0 #f1ecf6,7px 7px 0 #b9adc8,8px 8px 0 #f1ecf6,9px 9px 0 #b9adc8,10px 10px 0 #f1ecf6,11px 11px 0 #b9adc8,12px 12px 0 #f1ecf6,26px 42px 40px #12032559;box-shadow:var(--ex);border-radius:4px}
+.file .back{background:linear-gradient(110deg,#7b3fae,#4d2178);box-shadow:inset 0 2px 0 #b98ee0,1px 1px 0 #3d155f,2px 2px 0 #4a1d70,3px 3px 0 #3d155f,4px 4px 0 #4a1d70,5px 5px 0 #3d155f,6px 6px 0 #4a1d70,7px 7px 0 #3d155f,8px 8px 0 #4a1d70,9px 9px 0 #3d155f,10px 10px 0 #4a1d70,11px 11px 0 #3d155f,12px 12px 0 #4a1d70,13px 13px 0 #3d155f,14px 14px 0 #4a1d70,15px 15px 0 #3d155f,16px 16px 0 #4a1d70,17px 17px 0 #3d155f,18px 18px 0 #4a1d70,19px 19px 0 #3d155f,20px 20px 0 #4a1d70,21px 21px 0 #3d155f,22px 22px 0 #4a1d70,36px 52px 40px #12032559}
+.cover .front{background:linear-gradient(118deg,#a064d0 0,#7f3fb0 38%,#5a2488 100%);box-shadow:inset 2px 2px 0 #cfa6f0,inset -3px -3px 0 #3f1762,5px 7px 0 #f1ecf6,7px 10px 0 #b9adc8,9px 13px 12px #12032566}
+.cover .front:after{background:linear-gradient(#5d2b8a,#3a1259);box-shadow:0 3px 0 #b98ee055,0 6px 8px #12032540}
+.front .lab{box-shadow:inset 0 3px 6px #2a0d4540,0 2px 0 #cfa6f0;border-width:3px;border-color:#3a1259}
+.front b,.front svg{filter:drop-shadow(0 2px 0 #cfa6f088)}
+.pills{box-shadow:inset 0 2px 0 #fff,1px 1px 0 #8b7a9e,2px 2px 0 #a796b8,3px 3px 0 #8b7a9e,4px 4px 0 #a796b8,5px 5px 0 #8b7a9e,6px 6px 0 #a796b8,7px 7px 0 #8b7a9e,8px 8px 0 #a796b8,9px 9px 0 #8b7a9e,10px 10px 0 #a796b8,11px 11px 0 #8b7a9e,12px 12px 0 #a796b8,26px 42px 40px #12032559}
+.pills i{box-shadow:inset -5px -8px 10px #7a2a1466,0 0 0 4px #ffffff73,4px 9px 8px #200a3466}
+.pills i.gone{box-shadow:inset 4px 7px 10px #200a3466,0 0 0 4px #ffffff59}
+.idc{box-shadow:inset 0 1px 0 #fff,1px 1px 0 #ab98c0,2px 2px 0 #d3c3e4,3px 3px 0 #ab98c0,4px 4px 0 #d3c3e4,5px 5px 0 #ab98c0,6px 6px 0 #d3c3e4,7px 7px 0 #ab98c0,8px 8px 0 #d3c3e4,22px 38px 40px #12032559}
+.pen{background:linear-gradient(90deg,#12041f,#4b3363 18%,#bba6d0 36%,#4b3363 52%,#12041f 88%,#35204b);box-shadow:20px 26px 22px #12032566}
 </style>
 </head>
 <body>
@@ -290,8 +359,12 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
 <section class="film" id="story" aria-label="The story of one patient file">
   <div class="pin">
     <div class="desk" id="desk">
+      <div class="deskbg" id="deskbg"></div>
       <div class="slats" id="slats"></div>
+      <div class="mood" id="mood"></div>
+      <div class="sun" id="sun"></div>
       <div class="world" id="world" aria-hidden="true">
+        <svg class="threads" id="threads"></svg>
         <div class="o pills" data-o="pills"><i></i><i></i><i class="gone"></i><i></i><i></i><i class="gone"></i></div>
         <div class="o idc" data-o="idc"><b>Health ID</b><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM2 26c1-14 19-14 20 0"/></svg></i>Priya Sharma<br>Age 34<br>Sample card</div>
         <div class="o copy" data-o="c0"><div class="sheet"><b>Hospital record</b><div class="rows"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="tagl">Records</span></div>
@@ -313,6 +386,7 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
           <div class="r t hd"><span>Test</span><span>Result</span><span></span></div>
           <div class="r t"><b class="bar1">HbA1c</b><b class="bar1">9.1 %</b><b class="bar1">High</b></div><div class="r t"><b class="bar1">Fasting glucose</b><b class="bar1">182</b><b class="bar1">High</b></div><div class="r t"><b class="bar1">TSH</b><b class="bar1">6.2</b><b class="bar1">High</b></div>
           <p class="sg">For the patient and the treating doctor only.</p><span class="tagl">Lab</span></div>
+        <svg class="threads" id="locks"></svg>
       </div>
       <div class="dim" id="dim"></div>
     </div>
@@ -321,6 +395,7 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
     <div class="noise"></div>
 
     <div class="shade" id="shade"></div>
+    <nav class="chapters" id="chapters" aria-label="Story chapters"><button type="button" data-t="2.8"><span>The patient</span></button><button type="button" data-t="4.8"><span>The law</span></button><button type="button" data-t="6.1"><span>Six copies</span></button><button type="button" data-t="7.95"><span>The leak</span></button><button type="button" data-t="9.4"><span>The cost</span></button><button type="button" data-t="11"><span>Made safe</span></button></nav>
 
     <div class="hero" id="hero">
       <p class="track">DPDP for Indian hospitals</p>
@@ -331,12 +406,12 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
     </div>
     <p class="cue" id="cue">Scroll to follow one file</p>
 
-    <div class="say" data-at="2.25 2.5 3.05 3.25"><p class="track">The patient</p><h2>Priya came in for a blood test.</h2><p>At the front desk she gave her name, her number and her health history. She didn't think twice.</p></div>
-    <div class="say" data-at="3.6 3.9 4.75 5"><p class="track">What is DPDP?</p><h2>The law calls that your responsibility.</h2><p>The Digital Personal Data Protection Act sets how hospitals collect, use, share and protect patient details. It starts here: tell her what you collect, and why, in plain words.</p></div>
-    <div class="say" data-at="5.4 5.7 6.45 6.7"><p class="track">The touchpoints</p><h2>One visit. Six copies.</h2><p>By evening her details are in your records, the lab, the pharmacy, her insurer, WhatsApp and a backup. You answer for every one, vendors included.</p></div>
-    <div class="say" data-at="7.2 7.5 8.3 8.55"><p class="track">The weak spot</p><h2>Then one report gets out.</h2><p>A shared login. An old backup. A forwarded PDF. Priya can change a password. She can't change her diagnosis.</p></div>
-    <div class="say" data-at="8.75 9 9.75 10"><p class="track">The most it can cost</p><h2 class="crore"><span aria-hidden="true">₹<span id="crore">250</span></span><span class="vh">₹250</span><small>crore</small></h2><p>That is the maximum penalty for failing to keep personal data secure. Not reporting a breach can cost up to ₹200 crore.</p></div>
-    <div class="say" data-at="10.35 10.65 11.45 11.7"><p class="track">With Appiness</p><h2>It doesn't have to end that way.</h2><p>Same patient, same file. This time every copy is known, locked and accounted for.</p></div>
+    <div class="say" data-at="2.25 2.5 3.05 3.25"><p class="track">The patient</p><h2>Priya came in for a blood test.</h2><p>She shared her name, number and health history.</p></div>
+    <div class="say" data-at="3.6 3.9 4.75 5"><p class="track">What is DPDP?</p><h2>The law calls that your responsibility.</h2><p>Tell her what you collect, and why, in plain words.</p></div>
+    <div class="say" data-at="5.4 5.7 6.45 6.7"><p class="track">The touchpoints</p><h2>One visit. Six copies.</h2><p>Records, lab, pharmacy, insurer, WhatsApp, backup. You answer for every one.</p></div>
+    <div class="say" data-at="7.2 7.5 8.3 8.55"><p class="track">The weak spot</p><h2>Then one report gets out.</h2><p>She can change a password. She can't change her diagnosis.</p></div>
+    <div class="say" data-at="8.75 9 9.75 10"><p class="track">The most it can cost</p><h2 class="crore"><span aria-hidden="true">₹<span id="crore">250</span></span><span class="vh">₹250</span><small>crore</small></h2><p>The maximum penalty for failing to keep personal data secure.</p><a class="go" href="#demo" data-cta="story-cost">Check our readiness <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    <div class="say" data-at="10.35 10.65 11.45 11.7"><p class="track">With Appiness</p><h2>It doesn't have to end that way.</h2><p>Every copy known, locked and accounted for.</p><a class="go" href="#demo" data-cta="story-safe">Book a demo <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
     <div class="wash" id="wash" style="background:var(--teal-d);opacity:0;z-index:9;pointer-events:none"></div>
   </div>
 </section>
@@ -347,10 +422,10 @@ main>.trust,main>.demo,main>.faq{padding-block:clamp(84px,10vh,120px) clamp(24px
       <h2>Your website is secure. But is it DPDP compliant?</h2>
       <p class="lead">With our DPDP Readiness Assessment, discover:</p>
       <ol class="finds">
-        <li><b>Your current compliance readiness.</b><span>Where you stand today against the DPDP Act and Rules.</span></li>
-        <li><b>Identify gaps in patient data protection.</b><span>Weak spots across records, lab, pharmacy, apps and vendors.</span></li>
-        <li><b>Discover areas that need immediate attention.</b><span>What carries the most risk, so it gets fixed first.</span></li>
-        <li><b>Get a practical roadmap to improve compliance.</b><span>Clear steps and owners, planned around May 2027.</span></li>
+        <li><b data-short="Your readiness"><u style="text-decoration:none">Your current compliance readiness.</u></b><span>Where you stand today against the DPDP Act and Rules.</span></li>
+        <li><b data-short="Data gaps"><u style="text-decoration:none">Identify gaps in patient data protection.</u></b><span>Weak spots across records, lab, pharmacy, apps and vendors.</span></li>
+        <li><b data-short="Urgent risks"><u style="text-decoration:none">Discover areas that need immediate attention.</u></b><span>What carries the most risk, so it gets fixed first.</span></li>
+        <li><b data-short="Action roadmap"><u style="text-decoration:none">Get a practical roadmap to improve compliance.</u></b><span>Clear steps and owners, planned around May 2027.</span></li>
       </ol>
       <p class="trustline">Your patients trust you with their data. Are you protecting that trust?</p>
     </div>
@@ -543,11 +618,6 @@ function room(c, X, Y, z) {
   [[3.6, 3, "#783dad"], [4.7, 3.4, "#efe9f4"], [5.8, 2.8, "#c96a45"], [7, 3.2, "#51207c"]].forEach(([a, hh, f]) => R(x + a, y + 12.5, .9, hh, f));
   c.fillStyle = "#51207c"; c.beginPath(); c.moveTo(X(x + 22.4), Y(y + 18.4)); c.lineTo(X(x + 25.6), Y(y + 18.4)); c.lineTo(X(x + 27.2), Y(y + 14.6)); c.lineTo(X(x + 20.8), Y(y + 14.6)); c.fill(); R(x + 23.8, y + 7, .4, 7.6, "#30114b"); R(x + 22.6, y + 7, 2.8, .4, "#30114b");
   R(x, y, w, 7.1, "#7a4526"); R(x, y + 6.7, w, .4, "#e8a873");
-  const f = FILE; R(f.x - f.w / 2 + .25, f.y - f.h / 2 - .25, f.w, f.h, "#4a240f66"); R(f.x - f.w / 2, f.y - f.h / 2, f.w, f.h, "#783dad"); R(f.x - f.w / 2, f.y + f.h / 2 - .5, f.w, .5, "#4a1d72");
-  /* the same cross and name label as the real cover, so the cut is invisible */
-  const q = 5 / 488, fx = f.x - f.w / 2, ft = f.y + f.h / 2, B = (a, b, ww, hh, col) => R(fx + (a + 14) * q, ft - (b + hh + 12) * q, ww * q, hh * q, col);
-  B(222, 74, 16, 48, "#250a3d"); B(206, 90, 48, 16, "#250a3d"); B(225, 77, 10, 42, "#834ab5"); B(209, 93, 42, 10, "#834ab5"); B(72, 288, 288, 148, "#250a3d"); B(74, 290, 284, 144, "#f6f4f8");
-  c.fillStyle = "#250a3d"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = `${56 * q * z}px "Sora",sans-serif`; c.fillText("Patient file", X(f.x), Y(ft - 204 * q)); c.textAlign = "left"; c.fillStyle = "#4e1580"; c.font = `600 ${38 * q * z}px Caveat,cursive`; c.fillText("Priya Sharma", X(fx + 130 * q), Y(ft - 371 * q));
   for (let i = 0; i < 6; i++) R(x, y + h - 1 - i * 1.1, w, .55, "#fff3df");
   c.restore();
 }
@@ -560,7 +630,7 @@ const STOPS = [0, 2.8, 4.8, 6.1, 7.95, 9.4, 11];
 const put = (n, x, y, s, r = 0, o = 1) => { n.style.transform = `translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`; n.style.opacity = o; n.style.visibility = o < .01 ? "hidden" : ""; };
 function caption(n, a, b, k, d, t, mid) {
   const i = clamp((t - a) / (b - a)), o = clamp((t - k) / (d - k)), v = Math.min(i, 1 - o);
-  n.style.opacity = v; n.style.transform = `translateY(calc(${mid ? "-50% + " : ""}${(1 - ease(i)) * 34 - ease(o) * 34}px))`;
+  n.style.opacity = v; n.style.visibility = v < .01 ? "hidden" : ""; [...n.children].forEach((c, j) => { const f = ease(clamp(i * 1.9 - j * .28)); c.style.translate = `0 ${(1 - f) * 30}px`; c.style.opacity = f; }); n.style.transform = `translateY(calc(${mid ? "-50% + " : ""}${(1 - ease(i)) * 34 - ease(o) * 34}px))`;
 }
 let W = 0, H = 0, phone = false;
 /* phones: the picture lives between the header and the tallest caption. Wide screens: right of the caption column */
@@ -569,58 +639,119 @@ function zones() {
   capTop = H - Math.max(...$$(".say").map(n => n.offsetHeight)) - 16;
   textEnd = Math.max(...$$(".say").map(n => n.offsetLeft + n.offsetWidth));
   const sh = $("shade");
-  if (phone) sh.style.background = `linear-gradient(0deg,#1c0f33 ${H - capTop + 4}px,#1c0f3300 ${H - capTop + 60}px)`;
+  if (phone) { }
   else {
-    const n = $$("#story .say"), cx = n[0].offsetLeft + n[0].offsetWidth / 2, rx = n[0].offsetWidth * .9, ry = Math.max(...n.map(e => e.offsetHeight)) * 1.05;
-    sh.style.background = `radial-gradient(${rx}px ${ry}px at ${cx}px 50%,#241042f2 0,#241042d9 48%,#24104280 74%,#24104200 100%)`;
+    /* one long, eased fade across the whole height: no circle, no edge */
+    const e = textEnd, c = a => `rgba(32,15,58,${a})`;
+    sh.style.background = `linear-gradient(90deg,${c(.9)} 0,${c(.84)} ${e * .35}px,${c(.7)} ${e * .65}px,${c(.52)} ${e * .9}px,${c(.34)} ${e * 1.1}px,${c(.19)} ${e * 1.3}px,${c(.08)} ${e * 1.5}px,${c(.02)} ${e * 1.68}px,${c(0)} ${e * 1.85}px)`;
   }
 }
+/* phones: the picture and the fade both follow the height of the caption on screen */
+let capH = 260;
+function fade(t) {
+  if (!phone) return;
+  const n = $$("#story .say");
+  capH = key(t, [2.8, 4.8, 6.1, 7.95, 9.4, 11].map((at, i) => [at, n[i].offsetHeight + 18]));
+  const c = a => `rgba(32,15,58,${a})`;
+  $("shade").style.background = `linear-gradient(0deg,${c(.96)} 0,${c(.9)} ${capH * .55}px,${c(.74)} ${capH * .9}px,${c(.5)} ${capH + 40}px,${c(.28)} ${capH + 90}px,${c(.11)} ${capH + 140}px,${c(0)} ${capH + 200}px)`;
+}
 const stage = () => {
-  if (phone) { const area = capTop - 90; return { x: W / 2, y: 76 + area / 2, s: Math.min(W / 830, area / 900) }; }
+  if (phone) { const area = H - capH - 100; return { x: W / 2, y: 76 + area / 2, s: Math.min(W / 830, area / 990) }; }
   return { x: textEnd + (W - textEnd) * .5, y: H * .52, s: Math.min((W - textEnd - 40) / 800, (H - 90) / 900) };
 };
+/* each scene has its own light: lamp amber, violet, blue, alarm red, then calm green */
+const LIGHT = [[2.8, 255, 157, 69], [4.8, 140, 90, 220], [6.1, 70, 120, 255], [7.95, 255, 25, 0], [9.4, 90, 0, 30], [11, 30, 214, 160]];
+const SPOTS = [[-285, -292, 92], [-300, 2, 92], [-280, 296, 92], [292, 6, 92], [282, 298, 92], [290, -292, 84]];
+const NS = "http://www.w3.org/2000/svg", part = (tag, parent, attrs) => { const n = document.createElementNS(NS, tag); for (const a in attrs) n.setAttribute(a, attrs[a]); parent.appendChild(n); return n; };
+const threads = SPOTS.map(([x, y]) => { const d = `M0 0Q${x * .5 - y * .14} ${y * .5 + x * .14} ${x} ${y}`; return [part("path", $("threads"), { d, pathLength: 1 }), part("path", $("threads"), { d, pathLength: 1, class: "flow" })]; });
+const locks = SPOTS.map(([x, y, w]) => { const g = part("g", $("locks"), {}); part("circle", g, { r: 24, fill: "#1f9d68", stroke: "#fff", "stroke-width": 4 }); part("path", g, { d: "M-10 1l7 7 13-15", fill: "none", stroke: "#fff", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }); return [g, x + w, y - 112]; });
+function art(t, safe, gone) {
+  $("mood").style.background = "rgb(" + [1, 2, 3].map(c => Math.round(key(t, LIGHT.map(l => [l[0], l[c]])))).join() + ")";
+  threads.forEach(([line, flow], i) => {
+    const drawn = span(t, 5.15 + i * .09, 5.85 + i * .09), o = (1 - gone) * clamp(drawn * 6);
+    line.style.strokeDashoffset = 1 - drawn; line.style.opacity = o; line.style.stroke = safe > .4 ? "#6ee7ae" : "#ffd9a3";
+    flow.style.opacity = drawn > .98 ? o * .9 : 0;
+  });
+  locks.forEach(([g, x, y], i) => { const f = span(safe, .45 + i * .07, .65 + i * .07); g.setAttribute("transform", `translate(${x} ${y}) scale(${f})`); g.style.opacity = f; });
+  const on = t > 1.9 && t < 11.6; $("chapters").style.opacity = on ? 1 : 0; $("chapters").style.visibility = on ? "" : "hidden";
+  const now = $$("#chapters button").reduce((a, b) => Math.abs(b.dataset.t - t) < Math.abs(a.dataset.t - t) ? b : a);
+  $$("#chapters button").forEach(b => b.classList.toggle("on", b === now));
+}
+$$("#chapters button").forEach(b => b.onclick = () => scrollTo({ top: b.dataset.t * unit, behavior: "smooth" }));
+
+/* ---------- Living camera: the desk drifts in depth and leans toward the pointer ---------- */
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  const DEPTH = { file: .35, report: .7, c0: 1, c1: 1.15, c2: .9, c3: 1.25, c4: 1, pills: 1.8, idc: 1.6, pen: 2.2 };
+  const nodes = $$("#world [data-o]"), film = $("story");
+  let tx = 0, ty = 0, x = 0, y = 0;
+  addEventListener("pointermove", e => { if (e.pointerType === "touch") return; tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; }, { passive: true });
+  const live = now => {
+    requestAnimationFrame(live);
+    if (scrollY > film.offsetHeight) return;
+    const t = scrollY / unit, on = span(t, 2.15, 2.8), s = now / 1000;
+    x += (tx - x) * .05; y += (ty - y) * .05;
+    nodes.forEach((n, i) => {
+      const k = (DEPTH[n.dataset.o] || 1) * (phone ? .4 : 1);
+      const dx = (x * -46 * k + Math.sin(s * .55 + i * 1.7) * 7 * k) * on, dy = (y * -34 * k + Math.cos(s * .47 + i * 2.3) * 8 * k) * on;
+      n.style.translate = `${dx}px ${dy}px`; n.style.rotate = `${Math.sin(s * .4 + i) * .7 * k * on}deg`;
+    });
+    $$("#locks g").forEach((g, i) => { const k = DEPTH[i < 5 ? "c" + i : "report"] * (phone ? .4 : 1); g.style.translate = `${(x * -46 * k + Math.sin(s * .55 + (i < 5 ? i + 2 : 8) * 1.7) * 7 * k) * on}px ${(y * -34 * k) * on}px`; });
+    $("slats").style.translate = `${x * 34}px ${y * 26}px`;
+    $("desk").style.perspective = "1600px";
+    $("world").style.rotate = on ? `${-y} ${x} 0 ${Math.hypot(x, y) * 7 * on}deg` : "";
+  };
+  requestAnimationFrame(live);
+}
+
+/* caption lines rise one after another */
 let skyDrawn = false;
 function story(t) {
+  fade(t);
   const st = stage(), near = phone ? 1.32 : 1.16;
   /* camera */
   const cam = key(t, [[2.2, near], [3, near], [4.1, near * 1.04], [5, near], [5.8, 1]]);
   const centre = 0;
   const wx = mix(st.x, W / 2, centre), wy = mix(st.y, H / 2, centre), s = st.s * cam;
   /* outside: fly to the window until the drawn file is exactly the size of the real one */
-  const skyO = 1 - span(t, 2.02, 2.3);
+  const skyO = t < 2.2 ? 1 : 0, bgo = span(t, 1.35, 2.15);
+  let zoom = null;
+  ["deskbg", "slats", "mood"].forEach(id => $(id).style.opacity = bgo);
   $("sky").style.opacity = skyO; $("sky").style.visibility = skyO < .01 ? "hidden" : "";
   if (skyO > .01) {
     const [c] = fit($("sky")), h = home(W, H, $("hero").offsetTop + $("hero").offsetHeight), f = span(t, .12, 2.15), z1 = 488 * st.s * near / FILE.w, z = h.z * Math.pow(z1 / h.z, f), m = Math.pow(f, .55);
     const sx = mix(h.x + FILE.x * h.z, st.x, m), sy = mix(h.y - FILE.y * h.z, st.y, m);
     hospital(c, W, H, { z, x: sx - FILE.x * z, y: sy + FILE.y * z }, false);
+    if (t < 2.15) zoom = { x: sx, y: sy, k: FILE.w * z / 488, o: clamp((z - 1.6) / 1.4) };
   }
-  $("desk").style.visibility = t < 1.95 ? "hidden" : "";
-  $("shade").style.opacity = span(t, .45, .9) * (1 - span(t, 11.65, 12.05));
+  $("desk").style.visibility = "";
+  $("shade").style.opacity = span(t, 1.9, 2.4) * (1 - span(t, 11.65, 12.05));
   const ho = 1 - span(t, .08, .5); $("hero").style.opacity = ho; $("hero").style.transform = `translateY(${-60 * (1 - ho)}px)`; $("hero").style.visibility = ho < .02 ? "hidden" : ""; $("cue").style.opacity = 1 - span(t, 0, .2);
 
-  if (t >= 1.9) {
-    $("world").style.transform = `translate(${wx}px,${wy}px) scale(${s})`;
+  {
+    $("world").style.transform = zoom ? `translate(${zoom.x}px,${zoom.y}px) scale(${zoom.k})` : `translate(${wx}px,${wy}px) scale(${s})`;
+    $("world").style.opacity = zoom ? zoom.o : 1;
     $("slats").style.transform = `rotate(${-17 + t * .7}deg) translateY(${t * 14}px)`;
     /* the file */
-    const out = span(t, 5, 5.8), gone = span(t, 6.75, 7.2), back = span(t, 10.3, 10.9);
+    const out = span(t, 5, 5.8), back = span(t, 10.2, 10.95), gone = span(t, 6.75, 7.2) * (1 - back);
     put(O.file, 0, -out * 14, mix(1, .5, out), mix(0, -3, out), 1 - gone);
     const op = span(t, 3.05, 3.95); $("cover").style.transform = `translateZ(1px) rotateX(${op * 179}deg)`; $("cover").style.opacity = 1 - span(t, 4.9, 5.25);
     inks.forEach((n, i) => n.style.clipPath = `inset(-20% ${100 - 100 * clamp((t - 3.72 - i * .15) / .17)}% -20% 0)`); tickInk.style.clipPath = `inset(0 ${100 - 100 * clamp((t - 4.55) / .12)}% 0 0)`;
     /* props drift past at their own speed */
     const far = phone ? .82 : 1;
-    put(O.pills, -430 * far - out * 500, 190 - (t - 2.2) * 34, 1, -19, phone ? 0 : 1 - out); put(O.idc, 395 * far + out * 500, 320 - (t - 2.2) * 26, 1, 12, 1 - out);
-    put(O.pen, mix(330 * far, 205, span(t, 3.5, 3.8)) + out * 700, mix(-430, mix(-420, -130, clamp((t - 3.72) / .85)), span(t, 3.4, 3.8)), 1, 24, 1 - out);
+    put(O.pills, -430 * far - out * 500, 190 - (t - 2.2) * 34, 1, -19, phone ? 0 : (1 - out) * bgo); put(O.idc, 395 * far + out * 500, 320 - (t - 2.2) * 26, 1, 12, (1 - out) * bgo);
+    put(O.pen, mix(330 * far, 205, span(t, 3.5, 3.8)) + out * 700, mix(-430, mix(-420, -130, clamp((t - 3.72) / .85)), span(t, 3.4, 3.8)), 1, 24, (1 - out) * bgo);
     /* six copies leave the file */
     [[-285, -292, -5], [-300, 2, 4], [-280, 296, -3], [292, 6, -4], [282, 298, 5]].forEach(([x, y, r], i) => { const f = span(t, 5.1 + i * .1, 5.75 + i * .1); put(O["c" + i], x * f, y * f, mix(.75, 1, f), r * f, Math.min(clamp(f * 5), 1 - gone)); });
     const fly = span(t, 5.2, 5.9), big = span(t, 6.75, 7.3);
     const rs = mix(mix(.3, .39, fly), near * (phone ? 1 : 1.02), big), num = span(t, 8.45, 8.9) * (1 - span(t, 9.95, 10.4));
-    put(O.report, mix(290 * fly, 0, big), mix(-292 * fly, 0, big), rs * 1, mix(5 * fly, -2.5, big) + back * 2.5, clamp(fly * 5));
+    put(O.report, mix(mix(290 * fly, 0, big), 290, back), mix(mix(-292 * fly, 0, big), -292, back), mix(rs, .39, back), mix(mix(5 * fly, -2.5, big), 5, back), clamp(fly * 5));
     
-    tags.forEach(n => n.style.opacity = span(t, 5.6, 5.9) * (1 - span(t, 6.6, 6.85))); O.report.lastElementChild.style.fontSize = "69px";
+    tags.forEach(n => n.style.opacity = Math.max(span(t, 5.6, 5.9) * (1 - span(t, 6.6, 6.85)), span(back, .6, 1))); O.report.lastElementChild.style.fontSize = "69px";
     bars.forEach((n, i) => { const off = clamp((t - 7.35 - i * .055) / .16), on = clamp((t - 10.35 - i * .05) / .16); n.style.setProperty("--b", 1 - ease(off) + ease(on)); n.style.setProperty("--from", on ? "0%" : "100%"); });
-    $("dim").style.opacity = .55 * num; O.report.style.boxShadow = `0 18px 34px #11031d59,0 0 ${140 * span(t, 7.3, 8) * (1 - back)}px #ff6b4a8c`;
+    $("dim").style.opacity = .55 * num; O.report.style.boxShadow = `var(--ex),0 0 ${140 * span(t, 7.3, 8) * (1 - back)}px #ff6b4a8c`;
     $("crore").textContent = Math.round(250 * ease(clamp((t - 8.75) / .55)));
   }
+  art(t, span(t, 10.2, 10.95), span(t, 6.75, 7.2) * (1 - span(t, 10.2, 10.95)));
   says.forEach(([n, r]) => caption(n, ...r, t, !phone));
   $("wash").style.opacity = span(t, 11.65, 12.05);
 }
@@ -672,17 +803,7 @@ document.fonts.ready.then(() => size(true));
 setInterval(() => { tick(); if (scrollY < H) ask(); if ($("dawn").getBoundingClientRect().top < H) dawn(); }, 1000);
 
 /* ---------- One wheel, swipe or key press moves one scene, and the animation plays on the way ---------- */
-function fitDemo() {
-  const d = $("demo"), h = d.querySelector("h2"), f = d.querySelector(".form"), lead = d.querySelector(".lead"), end = d.querySelector(".trustline");
-  d.style.paddingTop = lead.style.marginTop = d.style.minHeight = d.style.paddingBottom = "";
-  if (!phone) return;
-  const vh = innerHeight, head = 74, box = (a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().top;
-  const first = box(h, f), second = box(lead, end);
-  const pad = Math.max(head, head + (vh - head - first) / 2), pad2 = Math.max(head, head + (vh - head - second) / 2);
-  d.style.paddingTop = pad + "px"; d.style.paddingBottom = "0px";
-  lead.style.marginTop = Math.max(24, vh - pad - first + pad2) + "px";
-  d.style.minHeight = vh * 2 + "px";
-}
+function fitDemo() {}
 addEventListener("resize", fitDemo); addEventListener("load", fitDemo); document.fonts.ready.then(fitDemo);
 function stops() {
   const y = [...STOPS.map(t => t * unit), ...[0, 1, 2, 3, 4].map(i => $("board").offsetTop + (i + .3) * unit2)];
@@ -690,7 +811,6 @@ function stops() {
   $$("main > section:not(.film), footer").forEach(sec => {
     const top = sec.getBoundingClientRect().top + scrollY, last = top + sec.offsetHeight - innerHeight;
     y.push(top);
-    if (sec.id === "demo" && phone) { fitDemo(); y.push(top + innerHeight); return; }
     /* a section taller than the screen takes a second step instead of being skipped */
     for (let p = top + innerHeight * .8; p < last; p += innerHeight * .8) y.push(p);
     if (last > top + 40) y.push(last);
@@ -704,9 +824,9 @@ function move(dir) {
   if (to === undefined) return;
   if (still) return scrollTo(0, to);
   moving = true; movedAt = performance.now();
-  const film = Math.max(from, to) <= STOPS[STOPS.length - 1] * unit + 2, dur = film ? Math.min(2600, Math.max(1100, Math.abs(to - from) / unit * 850)) : Math.min(1300, 550 + Math.abs(to - from) * .5), t0 = performance.now();
+  const film = Math.max(from, to) <= STOPS[STOPS.length - 1] * unit + 2, dur = film ? Math.min(3000, Math.max(1600, Math.abs(to - from) / unit * 1050)) : Math.min(1300, 550 + Math.abs(to - from) * .5), t0 = performance.now();
   cancelAnimationFrame(anim);
-  const run = now => { const f = clamp((now - t0) / dur); scrollTo(0, mix(from, to, f < .5 ? 2 * f * f : 1 - 2 * (1 - f) * (1 - f))); if (f < 1) anim = requestAnimationFrame(run); else moving = false; };
+  const run = now => { const f = clamp((now - t0) / dur); scrollTo(0, mix(from, to, f < .5 ? 4 * f * f * f : 1 - 4 * (1 - f) ** 3)); if (f < 1) anim = requestAnimationFrame(run); else moving = false; };
   anim = requestAnimationFrame(run);
 }
 const free = () => innerHeight <= 520 || $("drawer").open;
