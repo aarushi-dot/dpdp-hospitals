@@ -609,6 +609,34 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 @media (max-width:699px){.count b{font-size:20px;font-weight:700}}
 @media (min-width:960px){.count b{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* find your gaps */
+.gaps{max-width:1000px;margin:0 auto;padding:44px var(--pad) 12px;text-align:center}
+.gaps h2{font-size:clamp(24px,3vw,34px);font-weight:600;margin-bottom:24px}
+.gaps-grid{display:grid;gap:12px;text-align:left}
+.gaps article{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:16px}
+.gaps h3{font-size:18px;font-weight:700}
+.gaps article>p{color:var(--muted);font-size:15px}
+.gaps #scan{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.gaps input{flex:1 1 160px;min-width:0;height:48px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font:inherit;color:var(--text)}
+.gaps button,.gaps a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;font-family:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+.gaps button{flex:1 0 auto;border:0;background:var(--navy);color:#fff}
+.gaps a{margin-top:auto;border:1px solid var(--navy);color:var(--navy)}
+.gaps-err{color:var(--bad);font-size:14px}
+.chosen{margin-bottom:12px;padding:10px 12px;border-radius:8px;background:var(--mist);font-size:14px;color:var(--text)}
+.card-cd{display:none}
+@media (min-width:900px){
+  .gaps{padding:72px 32px 16px}
+  .gaps-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .talk{display:none}
+  .card-cd{display:block;position:fixed;right:20px;bottom:20px;z-index:40;width:264px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 10px 30px #0b10241a;transition:opacity .3s,translate .3s}
+  .card-cd.off{opacity:0;translate:0 16px;visibility:hidden;transition:opacity .3s,translate .3s,visibility 0s .3s}
+  .card-cd p{margin-right:28px;color:var(--muted);font-size:12px}
+  .card-cd button{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+  .cd-row{display:flex;justify-content:space-between;margin:10px 0 14px}
+  .cd-row b{display:block;font-size:22px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+  .cd-row span{font-size:11px;color:var(--muted)}
+  .card-cd a{display:grid;place-items:center;min-height:44px;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -660,6 +688,24 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
       </div>
       <div class="ctl" id="ctl"><button type="button" class="play" id="play" aria-label="Pause"><svg class="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4v12M14 4v12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l12 7-12 7z" fill="currentColor"/></svg></button></div>
     </div>
+  </div>
+</section>
+
+<!-- Two ways to start, both lead to the demo form -->
+<section class="gaps" id="gaps" aria-labelledby="gapsTitle">
+  <h2 id="gapsTitle">Find your gaps before the Board does.</h2>
+  <div class="gaps-grid">
+    <article>
+      <h3>Check our website</h3>
+      <p>Notice, consent and trackers, checked against the Act.</p>
+      <form id="scan" novalidate><label class="vh" for="scanUrl">Hospital website</label><input id="scanUrl" inputmode="url" autocomplete="url" placeholder="yourhospital.in" aria-describedby="scanErr"><button type="submit">Request a check</button></form>
+      <p class="gaps-err" id="scanErr" role="alert" hidden>Enter your website, for example yourhospital.in</p>
+    </article>
+    <article>
+      <h3>Assess our hospital</h3>
+      <p>Where patient data goes, your gaps and what to fix first.</p>
+      <a href="#demo" id="assess" data-cta="assessment">Request a gap assessment</a>
+    </article>
   </div>
 </section>
 
@@ -720,6 +766,8 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
     </div>
     <div class="form">
       <form id="form" novalidate>
+        <input type="hidden" name="interest" id="interest"><input type="hidden" name="website" id="website">
+        <p class="chosen" id="chosen" hidden></p>
         <h3>Book your free demo</h3>
         <p class="topics" id="topics" hidden></p>
         <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-e"><p class="err" id="name-e" hidden></p></div>
@@ -821,6 +869,12 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   </div>
 </footer>
 
+<aside class="card-cd" id="cardCd" aria-label="Compliance deadline">
+  <p>Deadline: 13 May 2027</p>
+  <button type="button" id="cardX" aria-label="Close">&times;</button>
+  <div class="cd-row"><div><b id="cardd">0</b><span>Days</span></div><div><b id="cardh">0</b><span>Hrs</span></div><div><b id="cardm">0</b><span>Min</span></div><div><b id="cards">0</b><span>Sec</span></div></div>
+  <a href="#demo" data-cta="countdown-card">Book your free demo</a>
+</aside>
 <div class="dock" id="dock"><p><b id="dockDays"></b><span id="dockText">left to get ready</span></p><a class="btn sm" href="#demo" data-cta="dock">Book a demo <i><svg aria-hidden="true"><use href="#arrow"/></svg></i></a></div>
 
 <script>
@@ -1205,6 +1259,30 @@ const io = new IntersectionObserver(es => {
   $("dock").classList.toggle("on", ![...seen.values()].some(Boolean));
 });
 [$("ask"), $("demo")].forEach(n => io.observe(n));
+
+/* ---------- Two ways to start: remember the choice and take it to the form ---------- */
+const choose = (interest, site) => {
+  $("interest").value = interest; $("website").value = site;
+  $("chosen").textContent = site ? `${interest} for ${site}` : interest; $("chosen").hidden = false;
+};
+$("scan").onsubmit = e => {
+  e.preventDefault();
+  const v = $("scanUrl").value.trim(), ok = /^(https?:\/\/)?[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(v);
+  $("scanErr").hidden = ok;
+  if (!ok) return $("scanUrl").focus();
+  choose("Website check", v); track("demo_cta_click", { place: "website-check" });
+  $("demo").scrollIntoView({ behavior: "smooth" });
+};
+$("assess").addEventListener("click", () => choose("Gap assessment", ""));
+
+/* floating countdown: shows after the first screen, steps aside at the form */
+let cardShut = false, formSeen = false;
+const card = () => $("cardCd").classList.toggle("off", cardShut || formSeen || scrollY < innerHeight * .5);
+$("cardX").onclick = () => { cardShut = true; card(); };
+new IntersectionObserver(([e]) => { formSeen = e.isIntersecting; card(); }, { threshold: .15 }).observe($("demo"));
+addEventListener("scroll", card, { passive: true }); card();
+const cardTick = () => { const s = Math.floor(Math.max(0, new Date(CONFIG.deadline) - Date.now()) / 1000); $("cardd").textContent = Math.floor(s / 86400); $("cardh").textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0"); $("cardm").textContent = String(Math.floor(s / 60) % 60).padStart(2, "0"); $("cards").textContent = String(s % 60).padStart(2, "0"); };
+setInterval(cardTick, 1000); cardTick();
 </script>
 </body>
 </html>
