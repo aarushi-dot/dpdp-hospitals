@@ -814,7 +814,7 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 .j7 .on .jl path.z-ok{animation:j7line .5s calc(3.5s + var(--d) * .15s) forwards}
 .j7 .on .jl path.z-no{animation:j7lineno .5s calc(3.5s + var(--d) * .15s) forwards}
 .j7 .flow.on .jl path{animation:j7travel .8s linear infinite,j7line .5s calc(3.5s + var(--d) * .15s) forwards}
-.j7.paused .j7-screen .on *{animation-play-state:paused}
+.j7.unseen .j7-screen .on *{animation-play-state:paused!important}
 @keyframes j7out{to{opacity:0}}@keyframes j7in{to{opacity:1}}
 @keyframes j7pop{to{scale:1}}
 @keyframes j7good{to{background:#fff;border-color:#1f8a5b;color:#1f8a5b}}
@@ -828,6 +828,93 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   .j7 .jn small{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.j7 .t1{display:none}.j7 .t2{opacity:1}}
+/* short words on the left, the picture on the right */
+.j7-text{text-align:center}.j7 .j7-text p{margin:0 0 12px;font-size:15px}
+@media (max-width:899px){.j7-side{display:contents}.j7 header{order:-3}.j7-title{order:-2}.j7-screen{order:-1}.j7-side>.ask{justify-self:center;width:100%;max-width:340px}}
+@media (min-width:900px){
+  .j7-box{max-width:1100px;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)!important;gap:14px 40px;padding:30px 44px}
+  .j7 header{grid-column:1/-1!important;grid-row:1!important}
+  .j7-side{grid-column:1!important;grid-row:2!important;justify-self:start;align-self:center;max-width:380px}
+  .j7-screen{grid-column:2!important;grid-row:2!important}
+  .j7-title,.j7-text{text-align:left}.j7-title h3{font-size:32px;line-height:1.2}
+  .j7 .j7-text p{margin:12px 0 0;font-size:17px}
+  .j7-side>.ask{margin:26px 0 0}
+  .j7-screen figure{height:clamp(390px,calc(100svh - 230px),460px)}
+}
+/* the story is about the fine: the second half of each step turns red */
+.j7 .j7-text p{margin-bottom:6px}
+.j7-text strong{display:block;margin-bottom:12px;font-size:22px;line-height:1.25;font-weight:700;color:#c6362c}
+.j7 figcaption span.t2{background:#c6362c;color:#fff}
+.j7 .jn s.m2.bad{background:#c6362c}
+.j7 .on .jn.z-bad i{animation:j7red .5s calc(3.5s + var(--d) * .15s) forwards}
+.j7 .on .jn.z-bad b,.j7 .on .jn.z-bad small{animation:j7redink .5s 3.6s forwards}
+.j7 .on .jl path.z-bad{animation:j7redline .5s calc(3.5s + var(--d) * .15s) forwards}
+.j7 .flow.on .jl path{animation:j7travel .8s linear infinite,j7redline .5s calc(3.5s + var(--d) * .15s) forwards}
+@keyframes j7red{to{background:#c6362c;border-color:#c6362c;color:#fff}}
+@keyframes j7redink{to{color:#c6362c}}@keyframes j7redline{to{stroke:#c6362c}}
+@media (min-width:900px){.j7-text strong{margin:14px 0 0;font-size:30px}}
+/* the same 8 of 10 proof at the top of the form section, in white */
+.trust.trust-demo{padding:0 var(--pad) 32px}
+.trust-demo .big,.trust-demo .big em,.trust-demo .say{color:#fff}
+.trust-demo .big{border-color:#ffffff55}
+.trust-demo svg{fill:#ffffff45}.trust-demo li.yes svg{fill:#fff}.trust-demo .x{fill:none;stroke:#3f91ab}
+@media (min-width:900px){
+  .trust.trust-demo{padding:0 var(--pad) 48px}
+  .trust-demo .trust-in{max-width:1240px}
+  .trust-demo .roll{font-size:104px}.trust-demo .big em{font-size:18px}
+  .trust-demo .say{font-size:min(26px,1.9vw)}.trust-demo svg{width:28px;height:28px}
+}
+/* minimal: one line colour, no red, green or amber in the story (!important also beats the animations) */
+.j7 .jn:not(.jc) i{background:#fff!important;border-color:var(--accent)!important;color:var(--accent)!important}
+.j7 .jn b{color:var(--navy)!important}
+.j7 .jn small{color:var(--muted)!important}
+.j7 .jl path{stroke:#9dbfca!important}
+.j7 .jn s{background:var(--navy)!important}
+.j7 figcaption span{background:none!important;color:var(--navy)!important;padding:3px 0}
+.j7-text strong{color:var(--navy)}
+/* scenes: small real-looking screens, one brand colour, everything animates "from" so it stays visible without motion */
+.j7-screen figure{display:grid;align-items:center;padding:6px 0}
+.sc{width:100%;max-width:460px;margin:0 auto;border:1px solid #d5e6ec;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 24px 40px -30px #0a4a6066;text-align:left}
+.sc-top{display:flex;align-items:center;gap:5px;padding:9px 12px;border-bottom:1px solid #e3edf0;font-size:12px;font-weight:700;color:var(--muted)}
+.sc-top i{width:7px;height:7px;border-radius:50%;background:#d5e3e9}.sc-top i:nth-child(3){margin-right:8px}
+.sc-bd{display:flex;flex-direction:column;gap:8px;padding:14px;min-height:300px}
+.sc p{margin:0}
+.sc .hd{font-size:16px;font-weight:700;color:var(--navy)}
+.sc .hd2{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--accent)}
+.sc .ln{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:38px;padding:7px 12px;border:1px solid #e3edf0;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--navy)}
+.sc .ln.big{justify-content:flex-start;font-size:16px;min-height:52px}.sc .ln.big>span:last-child.sw{margin-left:auto}
+.sc .ln.hot{border:1.5px solid var(--accent);background:#eef7fa}
+.sc .bt{position:relative;align-self:flex-start;padding:9px 22px;border-radius:99px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:700}
+.sc .bt.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.sc .tags{display:flex;flex-wrap:wrap;gap:6px}
+.sc .tag,.sc .pill{padding:5px 11px;border-radius:99px;background:#eef7fa;color:var(--accent);font-size:12px;font-weight:700;white-space:nowrap}
+.sc .pill.dark{background:var(--navy);color:#fff}
+.sc .blank{padding:12px;border:1.5px dashed #9dbfca;border-radius:10px;font-size:13px;line-height:1.6;color:var(--muted);text-align:center}.sc .blank b{color:var(--navy)}
+.sc .note{margin-top:auto;font-size:13.5px;font-weight:700;color:var(--navy)}
+.sc .box{position:relative;width:22px;height:22px;border:2px solid var(--accent);border-radius:6px;flex:none}
+.sc .box s{position:absolute;inset:-2px;display:grid;place-items:center;border-radius:6px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.sc .yes{color:var(--accent);font-size:12.5px;font-weight:700;white-space:nowrap}
+.sc .chipnum{align-self:center;padding:8px 16px;border-radius:99px;background:var(--navy);color:#fff;font-size:14px;font-weight:700}
+.sc .down{text-align:center;font-size:12px;font-weight:700;color:var(--muted)}
+.sc .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc .cp{display:block;padding:8px 10px;border:1px solid #cfe2e9;border-radius:10px;font-size:12.5px;font-weight:700;color:var(--navy)}.sc .cp b{display:block;font-weight:600;font-size:12px;color:var(--accent)}
+.sc .sw{position:relative;width:44px;height:24px;border-radius:24px;background:#c7d3d9;flex:none}
+.sc .sw s{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;text-decoration:none}
+.sc .msg{align-self:flex-start;padding:9px 13px;border-radius:14px 14px 14px 4px;background:#eef7fa;font-size:13px;font-weight:600;color:var(--navy)}
+.sc .alarm{padding:12px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;font-weight:700;text-align:center}
+.sc .cu{position:absolute;z-index:2;left:60%;top:65%;padding:2px 9px;border-radius:99px;background:var(--navy);color:#fff;font-size:11px;font-weight:700;line-height:1.6;white-space:nowrap;pointer-events:none}
+.sc .cu:before{content:"";position:absolute;left:-9px;top:-10px;border:6px solid transparent;border-top:11px solid var(--navy);rotate:-40deg}
+.j7 .on .in{animation:sIn .45s var(--t) backwards}
+.j7 .on .ty{display:inline-block;animation:sType .6s var(--t) steps(10) backwards}
+.j7 .on .cu{animation:sCur 1.1s var(--t) cubic-bezier(.3,.7,.3,1) backwards}
+.j7 .on .box s{animation:sIn .2s var(--t) backwards}
+.j7 .on .sw{animation:sOn .3s var(--t) backwards}.j7 .on .sw s{left:3px;animation:sKnob .3s var(--t) backwards}
+@keyframes sIn{from{opacity:0;translate:0 10px}}
+@keyframes sType{from{clip-path:inset(0 100% 0 0)}}
+@keyframes sCur{from{opacity:0;translate:70px 90px}}
+@keyframes sOn{from{background:var(--accent)}}@keyframes sKnob{from{left:23px}}
+@media (min-width:900px){.sc .ln{min-height:44px;font-size:14.5px}}
+.sc .sw .cu{left:14px;top:106%}
 </style>
 </head>
 <body>
@@ -879,8 +966,8 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
   <div class="j7-pin">
     <div class="j7-box">
       <header><h2 id="j7Title">What is DPDP?</h2><p>Let's understand it with Priya as an example.</p><div class="j7-bar"><button type="button" aria-label="Step 1: The visit"><i></i></button><button type="button" aria-label="Step 2: The check-up"><i></i></button><button type="button" aria-label="Step 3: The ask"><i></i></button><button type="button" aria-label="Step 4: The journey inside"><i></i></button><button type="button" aria-label="Step 5: The storage"><i></i></button><button type="button" aria-label="Step 6: The change of mind"><i></i></button><button type="button" aria-label="Step 7: The proof"><i></i></button><button type="button" class="j7-play" aria-label="Pause the story">❚❚</button></div></header>
-      <div class="j7-title"><h3>Trackers start before she says yes.</h3><h3>Find your gaps.</h3><h3>Ask for each purpose.</h3><h3>Her data travels.</h3><h3>An old backup is open.</h3><h3>She says stop.</h3><h3>Show the proof.</h3></div>
-      <div class="j7-side">
+      
+      <div class="j7-side"><div class="j7-title"><h3>Priya books a blood test.</h3><h3>You did not say why.</h3><h3>One tick for everything.</h3><h3>Her number gets copied.</h3><h3>A file is left open.</h3><h3>She says “stop”.</h3><h3>Data leaks. You stay silent.</h3></div><div class="j7-text"><article><p>Your website lets others watch her, without asking.</p><strong>Fine up to ₹50 crore</strong></article><article><p>She gave her details. You never explained the reason.</p><strong>Fine up to ₹50 crore</strong></article><article><p>She only wanted her report. That is not real consent.</p><strong>Fine up to ₹50 crore</strong></article><article><p>Every copy is your job to protect.</p><strong>Fine up to ₹250 crore</strong></article><article><p>Anyone with the link can read it.</p><strong>Fine up to ₹250 crore</strong></article><article><p>The messages keep coming.</p><strong>Fine up to ₹50 crore</strong></article><article><p>You must tell the Board and the patients.</p><strong>Fine up to ₹200 crore</strong></article></div>
         
         <form class="ask" id="ask" novalidate>
         <label class="vh" for="quick">Work email</label>
@@ -889,23 +976,13 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
       </form>
       <p class="ask-e" id="ask-e" role="alert" hidden>Enter an email like you@company.com</p>
       </div>
-      <div class="j7-screen" aria-hidden="true"><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-bad z-ok" d="M50 46L18 15"/><path style="--d:1" class="a-bad z-ok" d="M50 46L82 15"/><path style="--d:2" class="a-bad z-ok" d="M50 46L18 72"/><path style="--d:3" class="a-bad z-ok" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn a-bad z-ok" style="--x:18%;--y:15%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 12h.01"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Ad pixel</b><small><span class="t1">Before consent</span><span class="t2">Waits for yes</span></small></div><div class="jn a-bad z-ok" style="--x:82%;--y:15%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M4 20h16M7 20v-7M12 20V5M17 20v-10"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Analytics</b><small><span class="t1">Before consent</span><span class="t2">Waits for yes</span></small></div><div class="jn a-bad z-ok" style="--x:18%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Chat widget</b><small><span class="t1">Before consent</span><span class="t2">Waits for yes</span></small></div><div class="jn a-bad z-ok" style="--x:82%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M12 13v5M9.500 15.500h5"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Session replay</b><small><span class="t1">Before consent</span><span class="t2">Waits for yes</span></small></div><figcaption><span class="t1">4 trackers run before consent</span><span class="t2">With Appiness: consent comes first</span></figcaption></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-ok z-ok" d="M50 46L18 15"/><path style="--d:1" class="a-bad z-ok" d="M50 46L82 15"/><path style="--d:2" class="a-bad z-ok" d="M50 46L18 72"/><path style="--d:3" class="a-warn z-ok" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M5 21V4h14v17M3 21h18M12 7v6M9 10h6M10 21v-4h4v4"/></svg></i><b>Your hospital</b></div><div class="jn a-ok z-ok" style="--x:18%;--y:15%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s class="m1">✓</s><s class="m2 ok">✓</s></i><b>Privacy notice</b><small><span class="t1">Found</span><span class="t2">Found</span></small></div><div class="jn a-bad z-ok" style="--x:82%;--y:15%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 12l2.500 2.500 4.500-5"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Consent</b><small><span class="t1">Missing</span><span class="t2">Added</span></small></div><div class="jn a-bad z-ok" style="--x:18%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Withdrawal</b><small><span class="t1">Missing</span><span class="t2">Added</span></small></div><div class="jn a-warn z-ok" style="--x:82%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M6 3h4l1.500 5-2.500 2a12 12 0 0 0 5 5l2-2.500 5 1.500v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Grievance</b><small><span class="t1">Unclear</span><span class="t2">Named</span></small></div><figcaption><span class="t1">3 gaps found</span><span class="t2">With Appiness: 3 gaps fixed</span></figcaption></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-plain z-ok" d="M50 46L17 46"/><path style="--d:1" class="a-plain z-no" d="M50 46L82 17"/><path style="--d:2" class="a-plain z-no" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn a-plain z-ok" style="--x:17%;--y:46%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 5 12 2.500-6h4"/></svg><s class="m2 ok">✓</s></i><b>Test report</b><small><span class="t1">Asking</span><span class="t2">Yes</span></small></div><div class="jn a-plain z-no" style="--x:82%;--y:17%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01"/></svg><s class="m2 no">✕</s></i><b>Health offers</b><small><span class="t1">Asking</span><span class="t2">No</span></small></div><div class="jn a-plain z-no" style="--x:82%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg><s class="m2 no">✕</s></i><b>Research</b><small><span class="t1">Asking</span><span class="t2">No</span></small></div><figcaption><span class="t1">Priya is asked, one by one</span><span class="t2">Her choice is saved</span></figcaption></figure><figure class="flow"><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-plain z-ok" d="M50 46L18 14"/><path style="--d:1" class="a-plain z-ok" d="M50 46L82 14"/><path style="--d:2" class="a-plain z-ok" d="M50 46L17 48"/><path style="--d:3" class="a-plain z-ok" d="M50 46L83 48"/><path style="--d:4" class="a-plain z-ok" d="M50 46L50 76"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn a-plain z-ok" style="--x:18%;--y:14%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s class="m2 ok">✓</s></i><b>Records</b><small><span class="t1">Has a copy</span><span class="t2">Mapped</span></small></div><div class="jn a-plain z-ok" style="--x:82%;--y:14%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg><s class="m2 ok">✓</s></i><b>Lab</b><small><span class="t1">Has a copy</span><span class="t2">Mapped</span></small></div><div class="jn a-plain z-ok" style="--x:17%;--y:48%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M10.500 20.500a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.500 8.500l7 7"/></svg><s class="m2 ok">✓</s></i><b>Pharmacy</b><small><span class="t1">Has a copy</span><span class="t2">Mapped</span></small></div><div class="jn a-plain z-ok" style="--x:83%;--y:48%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg><s class="m2 ok">✓</s></i><b>Insurer</b><small><span class="t1">Has a copy</span><span class="t2">Mapped</span></small></div><div class="jn a-plain z-ok" style="--x:50%;--y:76%;--d:4"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s class="m2 ok">✓</s></i><b>WhatsApp</b><small><span class="t1">Has a copy</span><span class="t2">Mapped</span></small></div><figcaption><span class="t1">Her phone number is copied 5 times</span><span class="t2">With Appiness: all 5 mapped</span></figcaption></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-plain z-ok" d="M50 46L17 46"/><path style="--d:1" class="a-plain z-ok" d="M50 46L82 17"/><path style="--d:2" class="a-bad z-ok" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M6 11h12v10H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></svg></i><b>Cloud</b></div><div class="jn a-plain z-ok" style="--x:17%;--y:46%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s class="m2 ok">✓</s></i><b>Records</b><small><span class="t1">Private</span><span class="t2">Private</span></small></div><div class="jn a-plain z-ok" style="--x:82%;--y:17%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M10 3h4M11 3v6l-5.500 9.500A1.700 1.700 0 0 0 7 21h10a1.700 1.700 0 0 0 1.500-2.500L13 9V3M8 15h8"/></svg><s class="m2 ok">✓</s></i><b>Lab reports</b><small><span class="t1">Private</span><span class="t2">Private</span></small></div><div class="jn a-bad z-ok" style="--x:82%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Old backup</b><small><span class="t1">Left public</span><span class="t2">Closed</span></small></div><figcaption><span class="t1">1 public folder: risk up to ₹250 crore</span><span class="t2">With Appiness: folder closed</span></figcaption></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-warn z-ok" d="M50 46L18 15"/><path style="--d:1" class="a-warn z-ok" d="M50 46L82 15"/><path style="--d:2" class="a-warn z-ok" d="M50 46L18 72"/><path style="--d:3" class="a-plain z-plain" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.5 21c.6-4 3.6-6 7.5-6s6.900 2 7.500 6"/></svg></i><b>Priya</b></div><div class="jn a-warn z-ok" style="--x:18%;--y:15%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>WhatsApp</b><small><span class="t1">Sending offers</span><span class="t2">Stopped</span></small></div><div class="jn a-warn z-ok" style="--x:82%;--y:15%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M7 3h10v18H7zM11 18h2"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>SMS</b><small><span class="t1">Sending offers</span><span class="t2">Stopped</span></small></div><div class="jn a-warn z-ok" style="--x:18%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><s class="m1">!</s><s class="m2 ok">✓</s></i><b>Email</b><small><span class="t1">Sending offers</span><span class="t2">Stopped</span></small></div><div class="jn a-plain z-plain" style="--x:82%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M3 12h4l2.500-6 5 12 2.500-6h4"/></svg></i><b>Treatment</b><small><span class="t1">Continues</span><span class="t2">Continues</span></small></div><figcaption><span class="t1">Priya taps withdraw</span><span class="t2">Offers stop everywhere</span></figcaption></figure><figure class=""><svg class="jl" viewBox="0 0 100 100" preserveAspectRatio="none"><path style="--d:0" class="a-plain z-ok" d="M50 46L18 15"/><path style="--d:1" class="a-plain z-ok" d="M50 46L82 15"/><path style="--d:2" class="a-plain z-ok" d="M50 46L18 72"/><path style="--d:3" class="a-plain z-ok" d="M50 46L82 72"/></svg><div class="jn jc" style="--x:50%;--y:46%"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg></i><b>Proof</b></div><div class="jn a-plain z-ok" style="--x:18%;--y:15%;--d:0"><i><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><s class="m2 ok">✓</s></i><b>Notices</b><small><span class="t1">Collecting</span><span class="t2">Logged</span></small></div><div class="jn a-plain z-ok" style="--x:82%;--y:15%;--d:1"><i><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 12l2.500 2.500 4.500-5"/></svg><s class="m2 ok">✓</s></i><b>Consents</b><small><span class="t1">Collecting</span><span class="t2">Logged</span></small></div><div class="jn a-plain z-ok" style="--x:18%;--y:72%;--d:2"><i><svg viewBox="0 0 24 24"><path d="M5 6c0-4 14-4 14 0s-14 4-14 0zM5 6v12c0 4 14 4 14 0V6M5 12c0 4 14 4 14 0"/></svg><s class="m2 ok">✓</s></i><b>Data map</b><small><span class="t1">Collecting</span><span class="t2">Current</span></small></div><div class="jn a-plain z-ok" style="--x:82%;--y:72%;--d:3"><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/></svg><s class="m2 ok">✓</s></i><b>Safeguards</b><small><span class="t1">Collecting</span><span class="t2">Checked</span></small></div><figcaption><span class="t1">Your board asks for proof</span><span class="t2">Report ready</span></figcaption></figure></div>
+      <div class="j7-screen" aria-hidden="true"><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>cityhospital.in</span></div><div class="sc-bd"><p class="hd">Book a blood test</p><div class="ln "><span>Name</span><span class="ty" style="--t:.4s">Priya</span></div><div class="ln "><span>Phone</span><span class="ty" style="--t:1.1s">98••• ••210</span></div><span class="bt">Book test<span class="cu" style="--t:1.5s">Priya</span></span><p class="hd2 in" style="--t:3s">Secretly watching her:</p><div class="tags"><span class="tag in" style="--t:3.3s">👁 Ad company</span><span class="tag in" style="--t:3.75s">👁 Visit tracker</span><span class="tag in" style="--t:4.2s">👁 Chat tool</span></div></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>cityhospital.in</span></div><div class="sc-bd"><p class="hd">Tell us about yourself</p><div class="ln "><span>Phone number</span><span>98••• ••210</span></div><div class="ln "><span>Health problem</span><span>Diabetes</span></div><div class="blank in" style="--t:1.2s">Why do you need this?<br>Who will see it?<br><b>Nothing is written here.</b></div><span class="bt">Submit<span class="cu" style="--t:2.2s">Priya</span></span><p class="note in" style="--t:4s">She shares it without knowing why.</p></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>cityhospital.in</span></div><div class="sc-bd"><div class="ln big"><span class="box"><s style="--t:1.6s">✓</s><span class="cu" style="--t:0.5s">Priya</span></span><span>I agree to everything</span></div><p class="hd2 in" style="--t:2.4s">That one tick also said yes to:</p><div class="ln  in" style="--t:3.0s"><span>Her test report</span><span class="yes">✓ Yes</span></div><div class="ln  in" style="--t:3.6s"><span>Offer calls and messages</span><span class="yes">✓ Yes</span></div><div class="ln  in" style="--t:4.2s"><span>Using her data for research</span><span class="yes">✓ Yes</span></div></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>Where her phone number goes</span></div><div class="sc-bd"><p class="chipnum">📱 98••• ••210</p><p class="down">↓ copied to</p><div class="grid"><span class="cp in" style="--t:0.8s">Lab<b>98••• ••210</b></span><span class="cp in" style="--t:1.35s">Pharmacy<b>98••• ••210</b></span><span class="cp in" style="--t:1.9000000000000001s">Insurance<b>98••• ••210</b></span><span class="cp in" style="--t:2.45s">WhatsApp group<b>98••• ••210</b></span><span class="cp in" style="--t:3.0s">Old Excel sheet<b>98••• ••210</b></span><span class="cp in" style="--t:3.55s">Backup<b>98••• ••210</b></span></div></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>Shared folder</span></div><div class="sc-bd"><div class="ln "><span>📄 Appointments.xlsx</span><span class="pill">🔒 Private</span></div><div class="ln "><span>📄 Billing.xlsx</span><span class="pill">🔒 Private</span></div><div class="ln hot"><span>📄 Patient reports.xlsx</span><span class="pill dark">🔓 Anyone with link</span></div><span class="bt ghost in" style="--t:1.4s">Download<span class="cu" style="--t:2s">Stranger</span></span><p class="note in" style="--t:4s">A stranger now has patient reports.</p></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>Priya’s phone</span></div><div class="sc-bd"><div class="ln big"><span>Health offers</span><span class="sw" style="--t:1.6s"><s style="--t:1.6s"></s><span class="cu" style="--t:0.5s">Priya</span></span></div><p class="hd2 in" style="--t:2.3s">She switched it off. Still:</p><p class="msg in" style="--t:3.0s">💬 50% off full body check-up!</p><p class="msg in" style="--t:3.8s">💬 Book your heart test today</p><p class="msg in" style="--t:4.6s">💬 Last day for our offer</p></div></div></figure><figure><div class="sc "><div class="sc-top"><i></i><i></i><i></i><span>Hospital alert</span></div><div class="sc-bd"><p class="alarm in" style="--t:.4s">⚠ Patient data has leaked</p><div class="ln  in" style="--t:1.4s"><span>Tell the Data Protection Board</span><span class="pill dark in" style="--t:2.2s">Not done</span></div><div class="ln  in" style="--t:2.6s"><span>Tell Priya and other patients</span><span class="pill dark in" style="--t:3.4s">Not done</span></div><p class="note in" style="--t:4.4s">Days pass. Nobody knows.</p></div></div></figure></div>
     </div>
   </div>
 </div>
   </div>
 </section>
 
-<section class="trust" aria-label="Healthcare experience">
-  <p class="vh">Trusted Healthcare Expertise Across 8 of India's Top 10 Hospitals.</p>
-  <div class="trust-in" id="trust" aria-hidden="true">
-    <p class="big"><span class="roll"><span id="eight" style="--n:7"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span></span><em>of 10</em></p>
-    <div>
-      <p class="say">Trusted Healthcare Expertise Across 8 of India's Top 10 Hospitals.</p>
-      <ul><li style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:1"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:2"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:3"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:4"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:5"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:6"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:7"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:8"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:9"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li></ul>
-    </div>
-  </div>
-</section>
 
 <!-- FOLD 2: what and why -->
 <section class="section" id="what">
@@ -938,6 +1015,16 @@ main[data-tone=navy] #how .step{box-shadow:0 -10px 26px -14px #000a}
 
 <!-- FOLD 3: the form -->
 <section class="demo" id="demo">
+  <div class="trust trust-demo">
+  <p class="vh">Trusted Healthcare Expertise Across 8 of India's Top 10 Hospitals.</p>
+  <div class="trust-in" id="trust2" aria-hidden="true">
+    <p class="big"><span class="roll"><span id="eight2" style="--n:7"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></span></span><em>of 10</em></p>
+    <div>
+      <p class="say">Trusted Healthcare Expertise Across 8 of India's Top 10 Hospitals.</p>
+      <ul><li style="--i:0"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:1"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:2"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:3"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:4"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:5"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:6"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:7"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:8"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li><li style="--i:9"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16h-6v-4h-4v4z"/><path class="x" d="M12 7v6M9 10h6"/></svg></li></ul>
+    </div>
+  </div>
+  </div>
   <div class="wrap">
     <div>
       <h2>Your website is secure. But is it DPDP compliant?</h2>
@@ -1160,7 +1247,7 @@ $("quick").oninput = () => { $("ask-e").hidden = true; };
   const titles = box.querySelectorAll(".j7-title h3");
   const texts = box.querySelectorAll(".j7-text article"), screens = box.querySelectorAll(".j7-screen figure");
   let now = 0, stopped = false, seen = false, typing = false;
-  const hold = () => box.classList.toggle("paused", stopped || !seen || typing);
+  const hold = () => { box.classList.toggle("paused", stopped || !seen || typing); box.classList.toggle("unseen", !seen); };
   const go = n => {
     now = n;
     texts.forEach((a, i) => a.classList.toggle("on", i === n));
@@ -1258,8 +1345,8 @@ $("quick").oninput = () => { $("ask-e").hidden = true; };
 }
 
 /* ---------- 8 of 10: the number rolls 1 to 8, one hospital lighting up with each ---------- */
-{
-  const box = $("trust"), num = $("eight"), icons = [...box.querySelectorAll("li")];
+for (const [boxId, numId] of [["trust2", "eight2"]]) {
+  const box = $(boxId), num = $(numId), icons = [...box.querySelectorAll("li")];
   const show = n => { num.style.setProperty("--n", n - 1); icons.forEach((li, i) => li.classList.toggle("yes", i < n)); };
   let t = 0;
   if (still) show(8);
